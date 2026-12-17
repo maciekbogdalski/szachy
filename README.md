@@ -10,7 +10,7 @@ Wynik i statystyki meczu szachowego dwóch osób. Partie są w opracowaniu na Li
 
 Na iPhonie otwórz stronę w Safari, wybierz Udostępnij, a potem „Do ekranu początkowego”.
 
-Kod nie zawiera linku do opracowania ani partii. Link, zapisane partie i dostęp do Lichess są tylko w pamięci telefonu. Logowanie odbywa się na stronie Lichess (OAuth z PKCE), zakres: odczyt i edycja opracowań.
+Kod nie zawiera linku do opracowania ani partii. Link, zapisane partie i dostęp do Lichess są tylko w pamięci telefonu. Logowanie odbywa się na stronie Lichess (OAuth z PKCE), zakres `study:write`. Aplikacja tylko dodaje rozdziały do wskazanego opracowania.
 
 ## Licencje
 
