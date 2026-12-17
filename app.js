@@ -77,7 +77,8 @@ const seat = (g, p) => (g.w === p ? 0 : 1), mover = (g, i) => (i % 2 === 0 ? g.w
 const lines = new Map(), replay = g => { if (lines.has(g.id)) return lines.get(g.id); const c = new Chess(), out = [{ fen: c.fen() }]; for (const s of g.san) { const m = c.move(s, { sloppy: true }); if (!m) break; out.push({ fen: c.fen(), from: m.from, to: m.to }); } lines.set(g.id, out); return out; };
 const toSquares = (fen, san) => { if (!san) return null; const c = new Chess(fen), m = c.move(san, { sloppy: true }); return m && [m.from, m.to]; };
 
-let evals = store.get("evals", {}), pgn = store.get("pgn", { at: 0, text: "" }), queue = store.get("queue", []), auth = store.get("auth"), games = [], source = { live: false, text: "" }, ids = [];
+let evals = store.get("evals", {}), pgn = store.get("pgn"), queue = store.get("queue", []), auth = store.get("auth"), games = [], source = { live: false, text: "" }, ids = [];
+pgn = { at: pgn?.at || 0, text: String(pgn?.text ?? pgn?.pgn ?? "") };   // pgn.pgn: zapis z pierwszej wersji aplikacji
 const rebuild = () => { const list = parse(pgn.text), there = new Set(list.map(g => g.id)), same = q => q.tried && !q.sent && q.san.length && list.some(g => g.d === q.d && g.res === q.res && g.w === q.w && keyOf(g.san) === keyOf(q.san)), keep = queue.filter(q => !same(q) && !(q.sent && (there.has(q.sent) || Date.now() - q.sentAt > 6e5))); if (keep.length !== queue.length) { queue = keep; store.set("queue", queue); }
   games = [...queue.map(q => finish({ id: q.id, url: "", d: q.d, w: q.w, res: q.res, eco: "", full: "", o: "", san: q.san, nag: [], best: [], ev: [], wait: !q.sent })).reverse(), ...list.reverse()].map((g, i) => [g, i]).sort((a, b) => (a[0].d < b[0].d ? 1 : a[0].d > b[0].d ? -1 : a[1] - b[1])).map(x => x[0]); lines.clear(); };
 const score = () => { const s = [...START]; for (const g of games) if (g.d >= SINCE) { s[0] += gain(g, 0); s[1] += gain(g, 1); } return s; };
@@ -242,7 +243,7 @@ const seek = e => { const el = e.target.closest?.("#adv"), g = current(); if (!e
 document.addEventListener("pointerdown", seek); document.addEventListener("pointermove", seek);
 new ResizeObserver(() => { charts(); const g = current(); if (g) advantage(g); }).observe($("#app"));
 
-(async () => { const inUrl = location.hash.slice(1).match(IDS); if (inUrl) { ids = inUrl[1].split("+"); store.set("ids", ids); } else { const s = store.get("ids", []); ids = Array.isArray(s) ? s : String(s).split("+"); }
+(async () => { const inUrl = location.hash.slice(1).match(IDS); if (inUrl) { ids = inUrl[1].split("+"); store.set("ids", ids); } else { try { ids = (localStorage.getItem("ids") || "").match(/[A-Za-z0-9]{8}/g) || []; } catch {} }
   if (auth && auth.until < Date.now()) { auth = null; store.set("auth", null); } rebuild(); if (pgn.at) source = { text: "Stan: " + when(pgn.at) }; await landed(); draw(); if (!ids.length) $("#setup").showModal(); await live(); if (queue.some(q => !q.sent)) send(); analyse();
   const again = () => { if (document.visibilityState !== "visible") return; if (Date.now() - asked > 60000) live(); if (queue.some(q => !q.sent)) send(); analyse(); if (route() === "nagraj" && rec?.san.length) wake(true); };
   document.addEventListener("visibilitychange", again); addEventListener("online", again); setInterval(() => { if (Date.now() - asked > 300000) again(); }, 30000); navigator.serviceWorker?.register("sw.js").catch(() => {}); })();

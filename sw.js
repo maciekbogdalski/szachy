@@ -1,5 +1,5 @@
 // Aplikacja otwiera się i nagrywa partie także bez internetu. Pliki strony: najpierw sieć, potem zapas. Silnik i ikona: najpierw zapas.
-const V = "szachy-2", FILES = ["./", "style.css", "app.js", "chess.min.js", "apple-touch-icon.png", "stockfish.wasm.js", "stockfish.wasm"];
+const V = "szachy-3", FILES = ["./", "style.css?v=3", "app.js?v=3", "chess.min.js", "apple-touch-icon.png", "stockfish.wasm.js", "stockfish.wasm"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
