@@ -2,6 +2,11 @@
 // Szachy: wspólne narzędzia. Rysowanie szachownicy, oceny według wzorów Lichess i czytanie partii z PGN.
 // Stan początkowy to wynik z dnia, w którym powstała aplikacja. Od SINCE liczą się partie z opracowania i wyniki dopisane w aplikacji.
 const START = [49, 42], SINCE = "2026.12.17", NAMES = ["Maciek", "Paola"], OF = ["Maćka", "Paoli"], LI = "https://lichess.org";
+// iPhone w Safari: gdy strona się przewija, pasek Safari chowa się, a pierwsze stuknięcie przy dolnej krawędzi tylko go wysuwa.
+// Dlatego w Safari przewija się wnętrze strony, a nie cała strona: pasek zostaje na miejscu i przyciski na dole działają za pierwszym razem.
+const SHELL = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)), ALONE = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+if (SHELL && !ALONE) document.documentElement.classList.add("shell");
+const page = () => (document.documentElement.classList.contains("shell") ? document.body : document.scrollingElement || document.documentElement);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const store = { get(k, or = null) { try { const v = localStorage.getItem(k); return v == null ? or : JSON.parse(v); } catch { return or; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { toast("Telefon nie ma miejsca na zapis danych aplikacji."); } } };
 const pl = (n, a, b, c) => n + " " + (n === 1 ? a : n % 10 > 1 && n % 10 < 5 && !(n % 100 > 11 && n % 100 < 15) ? b : c);
