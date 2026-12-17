@@ -33,7 +33,7 @@ async function scanTops() { const a = A, g = a?.g; if (!g?.ws || scan.key || eng
 
 // EKRAN
 let ply = 0, flip = false, openId = null, auto = null;
-const tell = e => (!e ? "" : "m" in e ? (e.m ? (e.cp < 0 ? "−M" : "M") + e.m : "mat") : (e.cp > 0 ? "+" : e.cp < 0 ? "−" : "") + (Math.abs(e.cp) / 100).toFixed(1).replace(".", ","));
+const tell = e => (!e ? "" : "m" in e ? (e.m ? (e.cp < 0 ? "−M" : "M") + e.m : "mat") : (e.cp > 4 ? "+" : e.cp < -4 ? "−" : "") + (Math.abs(e.cp) / 100).toFixed(1).replace(".", ","));
 const player = (p, white, extra, on) => `<div class="name${on ? " on" : ""}"><svg viewBox="0 0 100 100"><use href="#${white ? "w" : "b"}${p ? "q" : "k"}"/></svg><b>${NAMES[p]}</b><span class="took" data-took="${white ? "w" : "b"}"></span><span class="end">${extra}</span></div>`;
 const showTaken = fen => { const t = taken(fen); $$("[data-took]").forEach(e => { const c = e.dataset.took, d = c === "w" ? t.d : -t.d, foe = c === "w" ? "b" : "w", html = t[c].map(k => `<svg viewBox="0 0 100 100"><use href="#${foe}${k}"/></svg>`).join("") + (d > 0 ? `<i>+${d}</i>` : ""); if (e.dataset.html !== html) { e.innerHTML = html; e.dataset.html = html; } }); };
 const ring = (v, p) => `<svg class="ring ${p ? "her" : "me"}" viewBox="0 0 100 100" role="img" aria-label="${NAMES[p]}: ${pct(v)}"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="${v} 100" transform="rotate(-90 50 50)"/><text x="50" y="61" text-anchor="middle">${Math.round(v)}</text></svg>`;
