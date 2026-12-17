@@ -43,7 +43,7 @@ const soundButton = () => { const b = $("#a-sound"); if (!b) return; b.innerHTML
 function stopArena() { turn++; st = null; cancelAnimationFrame(resting); stage?.dispose(); stage = null; }
 const measure = () => { if (stage && $("#a-bar")) stage.room($("#a-bar").getBoundingClientRect().bottom + 34, innerHeight - $("#a-panel").getBoundingClientRect().top); };
 async function startArena() { stopArena(); const me = turn; if (!task) task = pick(chosen()) ?? chosen()[0] ?? null; if (!task) return void (location.hash = "#trening"); soundButton(); head(task); let s = null;
-  if (view3) try { const m = await import("./arena.js?v=6"); if (me !== turn) return; s = m.createArena($("#s3")); s.lost = () => { if (stage === s) draw(); }; } catch (e) { console.warn("3D:", e?.message); s = null; if (me !== turn) return; $("#s3").hidden = true; } else $("#s3").hidden = true;
+  if (view3) try { const m = await import("./arena.js?v=7"); if (me !== turn) return; s = m.createArena($("#s3")); s.lost = () => { if (stage === s) draw(); }; } catch (e) { console.warn("3D:", e?.message); s = null; if (me !== turn) return; $("#s3").hidden = true; } else $("#s3").hidden = true;
   stage = s ?? flatStage($("#s2")); stage.sound = n => Snd.go(n); $("#a-wait").remove(); $("#arena").classList.add("on"); measure(); playTask(task, true); }
 addEventListener("resize", measure);
 const say = (t, loudly) => { const p = $("#a-text"); if (!p || p.textContent === t) return; p.textContent = t; p.className = loudly ? "big" : ""; p.animate?.([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: still() ? 1 : 260, easing: "cubic-bezier(.2,.9,.25,1)" }); };
