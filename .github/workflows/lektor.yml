@@ -1,0 +1,33 @@
+# Lektor lekcji: nagrywa nowe komentarze w ElevenLabs. Klucz jest w sekrecie repozytorium ELEVENLABS_API_KEY.
+name: Lektor
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["kurs.js", "narzedzia/lektor.mjs"]
+permissions:
+  contents: write
+  pages: write
+concurrency: lektor
+jobs:
+  nagraj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save chess.js@0.10.3
+      - run: node narzedzia/lektor.mjs
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVEN_VOICE_ID: ${{ vars.ELEVEN_VOICE_ID }}
+      - name: Zapisz nagrania
+        run: |
+          git config user.name "lektor"
+          git config user.email "lektor@users.noreply.github.com"
+          git add lektor
+          if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
+          git commit -m "Lektor: nowe nagrania"
+          git push
+          curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/pages/builds || true
