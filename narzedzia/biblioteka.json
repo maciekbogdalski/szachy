@@ -1,0 +1,805 @@
+{
+ "grupy": {
+  "pulapki": "Pułapki",
+  "otwarte": "1.e4 e5",
+  "sycylijska": "Obrona sycylijska",
+  "e4": "Inne obrony na 1.e4",
+  "d4": "1.d4 d5 i systemy",
+  "indyjskie": "Obrony indyjskie i holenderska",
+  "skrzydlowe": "Debiuty skrzydłowe"
+ },
+ "kursy": [
+  {
+   "id": "pulapki",
+   "tytul": "Pułapki debiutowe",
+   "grupa": "pulapki",
+   "strona": "w",
+   "typ": "pulapki",
+   "intro": "Klasyczne pułapki z całej teorii debiutów, każda sprawdzona Stockfishem. Grając stroną, która karze, uczysz się pułapkę zastawić i wykorzystać. Grając drugą stroną, uczysz się w nią nie wpaść.",
+   "idee": {
+    "w": "Białymi: mat szewski, pułapka Légala, Magnusa Smitha, Halosara, pułapki w Caro-Kann, francuskiej i holenderskiej.",
+    "b": "Czarnymi: pułapka Blackburne'a, arka Noego, pułapka słonia, Laskera, Englunda, Kieningera, syberyjska i Stafforda."
+   }
+  },
+  {
+   "id": "ewans",
+   "tytul": "Gambit Evansa",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^Italian Game: Evans Gambit",
+   "intro": "Gambit Evansa (1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4) oddaje pionka b, żeby z tempem zagrać c3 i d4 i otworzyć grę przeciw królowi. Ulubiona broń Morphy'ego, wskrzeszona przez Kasparowa.",
+   "idee": {
+    "w": "Szybkie c3 i d4, roszada, Ba3 przeciw roszadzie czarnych i Qb3 na f7. Rozwój jest ważniejszy niż pionek.",
+    "b": "Przyjąć gambit i oddać materiał we właściwym momencie: ...d6 albo ...Bb6, wymiana gońca c4 przez ...Na5."
+   }
+  },
+  {
+   "id": "dwa-skoczki",
+   "tytul": "Obrona dwóch skoczków",
+   "grupa": "otwarte",
+   "strona": "b",
+   "wzorzec": "^Italian Game: Two Knights Defense",
+   "intro": "Obrona dwóch skoczków (3...Nf6) to ostrzejsza odpowiedź na partię włoską: czarne od razu atakują e4. Po 4.Ng5 d5 5.exd5 zaczyna się teoria z 5...Na5, wariantem Fritza i atakiem smażonej wątróbki, a 4...Bc5 to kontratak Traxlera.",
+   "idee": {
+    "w": "4.Ng5 z atakiem na f7, spokojne 4.d3 albo 4.d4 z gambitem szkockim i atakiem Maxa Langego.",
+    "b": "Nie bronić f7 biernie: 5...Na5 z inicjatywą za pionka albo Traxler 4...Bc5. Po 5...Nxd5 trzeba znać Nxf7 i d4."
+   }
+  },
+  {
+   "id": "szkocka",
+   "tytul": "Partia szkocka i gambit szkocki",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^Scotch Game|^Italian Game: Scotch",
+   "intro": "Partia szkocka (3.d4) od razu otwiera centrum: białe wymieniają pionka d za e5 i dostają swobodną grę figurami. Gambit szkocki (4.Bc4) i gambit Göringa (4.c3) to ostrzejsze odmiany.",
+   "idee": {
+    "w": "Nxd4 i szybki rozwój; w wariancie Miesesa (Nxc6 i e5) przewaga przestrzeni; w gambitach rozwój za pionka i atak na f7.",
+    "b": "4...Bc5 albo 4...Nf6 z naciskiem na e4; w wariancie Miesesa szybkie ...d5 i aktywne figury."
+   }
+  },
+  {
+   "id": "wloska",
+   "tytul": "Partia włoska",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^Italian Game",
+   "intro": "Partia włoska (3.Bc4): goniec celuje w f7. Po 3...Bc5 białe wybierają spokojne Giuoco Pianissimo (c3 i d3) albo ostre c3 z d4. Tu są też obrona węgierska i pułapki: gambit Blackburne'a i gambit Jerome.",
+   "idee": {
+    "w": "c3 i d4 w dobrym momencie, manewr Nbd2-f1-g3, a4 przeciw ...b5. Po 3...Nd4 nie łapać przynęty Nxe5.",
+    "b": "Lustrzany rozwój, ...d6 i ...a6 z odwrotem gońca na a7, uderzenie ...d5, gdy białe grają za wolno."
+   }
+  },
+  {
+   "id": "hiszp-berlin",
+   "tytul": "Hiszpańska: obrona berlińska",
+   "grupa": "otwarte",
+   "strona": "b",
+   "wzorzec": "^Ruy Lopez: (Berlin|Open Berlin|Closed Berlin|Rio)",
+   "intro": "Obrona berlińska (3...Nf6) to najbardziej solidna odpowiedź na partię hiszpańską. Po 4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ powstaje berlińska końcówka, którą Kramnik zneutralizował Kasparowa w meczu o mistrzostwo świata.",
+   "idee": {
+    "w": "Anty-berlińskie 4.d3 z powolnym manewrem albo końcówka z przewagą pionków na skrzydle królewskim.",
+    "b": "Para gońców w końcówce, ...h6 i ...Be7; przeciw 4.d3 rozwój ...Bc5 i ...d6. Uważaj na wędkę i pułapkę Mortimera."
+   }
+  },
+  {
+   "id": "hiszp-zamknieta",
+   "tytul": "Hiszpańska: wariant zamknięty i atak Marshalla",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^Ruy Lopez: (Closed|Marshall Attack|Morphy Defense)",
+   "intro": "Wariant zamknięty partii hiszpańskiej (3...a6 4.Ba4 Nf6 5.O-O Be7) to jedna z najgłębiej zbadanych pozycji w szachach. Białe budują centrum c3 i d4, czarne odpowiadają ...b5, ...d6 i roszadą. Atak Marshalla (8...d5) to słynny gambit czarnych.",
+   "idee": {
+    "w": "Re1, c3, h3 i d4, manewr Nbd2-f1-g3; przeciw Marshallowi anty-marshallowe 8.a4 albo 8.h3.",
+    "b": "Czigorin (...Na5 i ...c5), Breyer (...Nb8-d7), Zajcew (...Bb7 i ...Re8) albo atak Marshalla z inicjatywą za pionka."
+   }
+  },
+  {
+   "id": "hiszp-otwarta",
+   "tytul": "Hiszpańska: wariant otwarty i wymienny",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^Ruy Lopez: (Open|Exchange|Retreat)",
+   "intro": "Wariant otwarty (5...Nxe4) daje czarnym aktywne figury za słabsze pionki, a wariant wymienny (4.Bxc6) daje białym lepszą strukturę pionków na końcówkę.",
+   "idee": {
+    "w": "W otwartym d4, Re1 albo c3 i nacisk na e5; w wymiennym d4, wymiany i przewaga 4 na 3 na skrzydle królewskim.",
+    "b": "W otwartym ...d5, ...Be6 i aktywny skoczek e4; w wymiennym para gońców oraz ...f6 albo ...Bg4."
+   }
+  },
+  {
+   "id": "hiszp-inne",
+   "tytul": "Hiszpańska: Schliemann, Steinitz i inne",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^Ruy Lopez",
+   "intro": "Pozostałe obrony w partii hiszpańskiej: ostry gambit Schliemanna (3...f5), klasyczna 3...Bc5, obrona Steinitza (3...d6), Cozio (3...Nge7) i Birda (3...Nd4). Tu jest też arka Noego, pułapka zamykająca gońca na b3.",
+   "idee": {
+    "w": "Szybkie d4 i Nc3 przeciw biernym obronom; przeciw Schliemannowi 4.Nc3.",
+    "b": "W Schliemannie ...fxe4 i otwarta linia f; w obronie Steinitza solidne ...d6 i ...Bd7; arka Noego to ...c5-c4 na gońca b3."
+   }
+  },
+  {
+   "id": "czterech-skoczkow",
+   "tytul": "Partia czterech skoczków",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^Four Knights Game|^Three Knights Opening",
+   "intro": "Partia czterech skoczków: obie strony najpierw rozwijają skoczki. Wariant hiszpański (4.Bb5) i szkocki (4.d4) są solidne, a gambit Halloween (4.Nxe5?!) to ostra pułapka na nieprzygotowanego przeciwnika.",
+   "idee": {
+    "w": "4.Bb5 z roszadą i d3 albo 4.d4; w gambicie Halloween d4, d5 i gonienie skoczków pionkami.",
+    "b": "Symetryczne ...Bb4 przeciw 4.Bb5 albo kontra Rubinsteina 4...Nd4; przeciw Halloween oddać figurę z powrotem w dobrym momencie."
+   }
+  },
+  {
+   "id": "ponziani",
+   "tytul": "Partia Ponzianiego",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^Ponziani Opening",
+   "intro": "Partia Ponzianiego (3.c3) przygotowuje d4 i duże centrum. To rzadki, ale podchwytliwy debiut z pułapkami dla obu stron.",
+   "idee": {
+    "w": "d4, a po ...Nf6 d5 albo Qa4; po ...d5 Qa4 z naciskiem na c6.",
+    "b": "Najlepiej od razu 3...Nf6 albo 3...d5 z kontrą w centrum."
+   }
+  },
+  {
+   "id": "rosyjska",
+   "tytul": "Obrona rosyjska i gambit Stafforda",
+   "grupa": "otwarte",
+   "strona": "b",
+   "wzorzec": "^Petrov's Defense|^Russian Game",
+   "intro": "Obrona rosyjska (Pietrowa, 2...Nf6) odpowiada atakiem na e4 i należy do najbardziej solidnych broni czarnych. Gambit Stafforda (3.Nxe5 Nc6?!) to modna internetowa pułapka pełna szybkich matów.",
+   "idee": {
+    "w": "Po 3.Nxe5 d6 4.Nf3 Nxe4 5.d4 atak klasyczny; w gambicie Stafforda nie bić chciwie i pilnować f2 oraz e4.",
+    "b": "Nie bić od razu 3...Nxe4 (4.Qe2!), tylko najpierw 3...d6, potem symetryczny rozwój; w gambicie Stafforda szybkie ...Bc5 i ...Ng4."
+   }
+  },
+  {
+   "id": "filidor",
+   "tytul": "Obrona Philidora",
+   "grupa": "otwarte",
+   "strona": "b",
+   "wzorzec": "^Philidor Defense",
+   "intro": "Obrona Philidora (2...d6) broni e5 pionkiem. Jest solidna, ale bierna; wariant Hanhama (...Nd7) i system lwa to nowoczesne podejście. W tym ustawieniu zaczyna się pułapka Légala.",
+   "idee": {
+    "w": "3.d4 i szybki rozwój, nacisk na f7 przez Bc4, a przy biernej grze czarnych przewaga przestrzeni.",
+    "b": "Trzymać e5 (...Nd7, ...Be7, ...c6) albo oddać centrum przez 3...exd4 i grać na linii e."
+   }
+  },
+  {
+   "id": "krolewski-przyjety",
+   "tytul": "Gambit królewski przyjęty",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^King's Gambit Accepted|^King's Gambit$",
+   "intro": "Gambit królewski przyjęty (2.f4 exf4): białe oddają pionka f, żeby otworzyć linię f i zbudować centrum. Romantyczna broń XIX wieku z mnóstwem ostrych odmian: Kieseritzky, Muzio, Allgaier, gambit gońca.",
+   "idee": {
+    "w": "Nf3 i h4 przeciw ...g5, szybkie d4, Bc4 i roszada z naciskiem na f7. W gambicie Muzio oddać nawet skoczka za atak.",
+    "b": "Trzymać pionka przez ...g5 albo oddać go w obronie Fischera (3...d6) i nowoczesnej (3...d5); rozwój i wymiany zamiast chciwości."
+   }
+  },
+  {
+   "id": "krolewski-odrzucony",
+   "tytul": "Gambit królewski odrzucony",
+   "grupa": "otwarte",
+   "strona": "b",
+   "wzorzec": "^King's Gambit Declined",
+   "intro": "W gambicie królewskim odrzuconym czarne nie biorą pionka f. Klasyczne 2...Bc5 utrudnia białym roszadę, a kontrgambit Falkbeera (2...d5) od razu kontratakuje w centrum.",
+   "idee": {
+    "w": "Nf3, c3 i d4 przeciw 2...Bc5; nigdy 3.fxe5?? po 2...Bc5, bo Qh4+ zabiera e4 i wieżę.",
+    "b": "2...Bc5 i ...d6, a po fxe5? Qh4+; w kontrgambicie Falkbeera ...e4 i szybki rozwój."
+   }
+  },
+  {
+   "id": "wiedenska",
+   "tytul": "Partia wiedeńska",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^Vienna Game|^Vienna Gambit",
+   "intro": "Partia wiedeńska (2.Nc3) przygotowuje f4 bez oddawania pionka od razu. Gambit wiedeński (3.f4) i wariant Frankensteina-Draculi (3.Bc4 Nxe4) prowadzą do bardzo ostrej gry.",
+   "idee": {
+    "w": "f4 z otwarciem linii f, Bc4 na f7; w wariancie Frankensteina-Draculi Qh5 i Bb3.",
+    "b": "Uderzenie ...d5 w centrum, ...Bc5 albo ...Nf6; w wariancie Frankensteina-Draculi oddać wieżę za inicjatywę."
+   }
+  },
+  {
+   "id": "gonca",
+   "tytul": "Partia gońcowa",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^Bishop's Opening",
+   "intro": "Partia gońcowa (2.Bc4) od pierwszych ruchów celuje w f7 i zostawia białym wybór między spokojnym d3 a gambitem Urusowa.",
+   "idee": {
+    "w": "d3, Nf3 i c3 albo ostre d4 (gambit Urusowa); goniec c4 naciska f7.",
+    "b": "2...Nf6 z kontratakiem na e4, potem ...c6 i ...d5 w dobrym momencie."
+   }
+  },
+  {
+   "id": "srodkowa-dunska",
+   "tytul": "Gra środkowa i gambit duński",
+   "grupa": "otwarte",
+   "strona": "w",
+   "wzorzec": "^Center Game|^Danish Gambit",
+   "intro": "Gra środkowa (2.d4 exd4 3.Qxd4) i gambit duński (3.c3) to bezpośrednie uderzenia w centrum. W gambicie duńskim białe oddają nawet dwa pionki za dwa gońce mierzące w króla.",
+   "idee": {
+    "w": "W gambicie duńskim Bc4, Bxb2 i atak na f7 oraz g7; w grze środkowej szybka długa roszada.",
+    "b": "W gambicie duńskim oddać materiał z powrotem przez ...d5; w grze środkowej ...Nc6 z tempem na hetmana."
+   }
+  },
+  {
+   "id": "lotewski-sloniowy",
+   "tytul": "Gambit łotewski i gambit słonia",
+   "grupa": "otwarte",
+   "strona": "b",
+   "wzorzec": "^Latvian Gambit|^Elephant Gambit",
+   "intro": "Dwa ryzykowne gambity czarnych po 2.Nf3: łotewski (2...f5) i słonia (2...d5). Oba są pełne pułapek, ale przy dokładnej grze białe uzyskują przewagę.",
+   "idee": {
+    "w": "Przeciw łotewskiemu 3.Nxe5 i Nc4; przeciw gambitowi słonia 3.exd5 i spokojny rozwój.",
+    "b": "Szybki rozwój i aktywny hetman; liczyć na błąd przeciwnika w pierwszych ruchach."
+   }
+  },
+  {
+   "id": "e5-inne",
+   "tytul": "Inne po 1.e4 e5",
+   "grupa": "otwarte",
+   "strona": "w",
+   "reszta": "e4 e5",
+   "intro": "Inne pomysły po 1.e4 e5: Wayward Queen (2.Qh5), obrona Damiano (2...f6?), partia portugalska, otwarcie Alapina i wiele rzadkich gambitów. Tu najczęściej zdarzają się szybkie maty.",
+   "idee": {
+    "w": "Przeciw 2...f6? gra 3.Nxe5!; z hetmanem na h5 uważać na ...g6 i ...Nf6 z tempem.",
+    "b": "Przeciw Qh5 ...Nc6 i ...g6, potem ...Nf6 z tempem; nie grać ...f6 bez potrzeby."
+   }
+  },
+  {
+   "id": "syc-najdorf",
+   "tytul": "Sycylijska: wariant Najdorfa",
+   "grupa": "sycylijska",
+   "strona": "b",
+   "wzorzec": "^Sicilian Defense: Najdorf",
+   "intro": "Wariant Najdorfa (5...a6) to najbardziej ceniona odpowiedź czarnych w obronie sycylijskiej, broń Fischera i Kasparowa. Pionek a6 zabiera pole b5 i przygotowuje ...e5 albo ...e6 oraz ...b5.",
+   "idee": {
+    "w": "Atak angielski (Be3, f3, Qd2, g4 i długa roszada), ostre 6.Bg5 albo klasyczne 6.Be2 z roszadą.",
+    "b": "...e5 z kontrolą d4 i walką o d5 albo ...e6 i ...b5 z kontrą na skrzydle hetmańskim; zatruty pionek ...Qb6xb2."
+   }
+  },
+  {
+   "id": "syc-smok",
+   "tytul": "Sycylijska: smok i przyspieszony smok",
+   "grupa": "sycylijska",
+   "strona": "b",
+   "wzorzec": "^Sicilian Defense: (Dragon|Accelerated Dragon|Hyperaccelerated)",
+   "intro": "Smok (5...g6) stawia gońca na g7 na długiej przekątnej. W przyspieszonym smoku czarne pomijają ...d6 i mogą od razu zagrać ...d5. Przeciw smokowi białe mają atak jugosłowiański z roszadami na różne strony.",
+   "idee": {
+    "w": "Atak jugosłowiański: Be3, f3, Qd2, długa roszada, h4-h5 i wymiana gońca g7 przez Bh6; przeciw przyspieszonemu węzeł Maroczy (c4).",
+    "b": "Wieża na c8, ...Nxd4, poświęcenie jakości na c3, pionki ...b5-b4; w przyspieszonym smoku ...d5 jednym ruchem."
+   }
+  },
+  {
+   "id": "syc-klasyczna",
+   "tytul": "Sycylijska: klasyczna i scheweningeńska",
+   "grupa": "sycylijska",
+   "strona": "b",
+   "wzorzec": "^Sicilian Defense: (Classical|Richter-Rauzer|Sozin|Velimirovic|Scheveningen|Boleslavsky|Open|Magnus Smith)",
+   "intro": "Wariant klasyczny (2...d6 i 5...Nc6) oraz scheweningeński (...e6 i ...d6) to elastyczne systemy czarnych. Białe odpowiadają atakiem Richtera-Rauzera (6.Bg5), atakiem Sozina (6.Bc4) albo atakiem Keresa (g4).",
+   "idee": {
+    "w": "Bg5 i Qd2 z długą roszadą, Bc4 i Bb3 na e6, g4-g5 przeciw scheweningeńskiej.",
+    "b": "...e6, ...Be7, ...a6 i ...b5, wymiana ...Nxd4 i walka o pole d5; w ataku Sozina ...Qb6 albo ...Na5."
+   }
+  },
+  {
+   "id": "syc-swiesznikow",
+   "tytul": "Sycylijska: Swiesznikow i Kałasznikow",
+   "grupa": "sycylijska",
+   "strona": "b",
+   "wzorzec": "^Sicilian Defense: (Lasker-Pelikan|Kalashnikov|Löwenthal)",
+   "intro": "Wariant Swiesznikowa (2...Nc6 i 5...e5) to dynamiczna gra czarnych: słabe pole d5 w zamian za aktywne figury i parę gońców. Kałasznikow (4...e5 bez ...Nf6) to jego młodszy brat.",
+   "idee": {
+    "w": "Nd5, c4 i walka o pole d5; po Bxf6 gxf6 gra przeciw słabym pionkom.",
+    "b": "...b5, ...f5 i ...Bg7: aktywne figury i pionek f5 przeciw centrum."
+   }
+  },
+  {
+   "id": "syc-e6",
+   "tytul": "Sycylijska: Tajmanow, Kan i Paulsen",
+   "grupa": "sycylijska",
+   "strona": "b",
+   "wzorzec": "^Sicilian Defense: (Taimanov|Kan|Paulsen|Pin Variation|French Variation|Four Knights|Kramnik)",
+   "intro": "Systemy z 2...e6: Tajmanow (...Nc6 i ...Qc7), Kan (...a6) i Paulsen to elastyczne ustawienia, w których czarne długo nie ustalają struktury pionków.",
+   "idee": {
+    "w": "Nc3, Be2 albo Bd3, f4 lub atak angielski; przeciw Kanowi c4 (węzeł Maroczy).",
+    "b": "...a6, ...Qc7, ...b5 i ...Bb7, potem ...d6 albo ...d5; aktywność na linii c."
+   }
+  },
+  {
+   "id": "syc-alapin",
+   "tytul": "Sycylijska: wariant Alapina",
+   "grupa": "sycylijska",
+   "strona": "w",
+   "wzorzec": "^Sicilian Defense: (Alapin|Delayed Alapin)",
+   "intro": "Wariant Alapina (2.c3) przygotowuje d4 i pełne centrum pionkami. To najpopularniejszy wybór białych, którzy nie chcą teorii otwartej sycylijskiej.",
+   "idee": {
+    "w": "d4 i pionki e4/d4; po 2...d5 3.exd5 Qxd5 4.d4 gra przeciw izolowanemu pionkowi albo przewaga w rozwoju.",
+    "b": "2...Nf6 albo 2...d5 z atakiem na e4, potem ...Bg4 i ...e6."
+   }
+  },
+  {
+   "id": "syc-gambity",
+   "tytul": "Sycylijska: gambit Smitha-Morry i skrzydłowy",
+   "grupa": "sycylijska",
+   "strona": "w",
+   "wzorzec": "^Sicilian Defense: (Smith-Morra|Morphy Gambit|Wing Gambit|Halasz|Coles|Kotov|Portsmouth|Double-Dutch|Polish Gambit|Brussels|Jalalabad|Gloria|Staunton-Cochrane)",
+   "intro": "Gambit Smitha-Morry (2.d4 cxd4 3.c3) i gambit skrzydłowy (2.b4) to próby szybkiego rozwoju kosztem pionka. Gambit Morry jest popularny w szachach szybkich i pełen pułapek, jak pułapka syberyjska.",
+   "idee": {
+    "w": "Nc3, Bc4, Nf3, roszada, Qe2 i Rd1: linie c i d przeciw królowi i hetmanowi.",
+    "b": "Przyjąć gambit i rozwijać się solidnie (...Nc6, ...e6, ...a6, ...Nge7) albo odrzucić przez 3...Nf6 lub 3...d3."
+   }
+  },
+  {
+   "id": "syc-anty",
+   "tytul": "Sycylijska: zamknięta, Grand Prix i Rossolimo",
+   "grupa": "sycylijska",
+   "strona": "w",
+   "wzorzec": "^Sicilian Defense: (Closed|Grand Prix|McDonnell|Moscow|Nyezhmetdinov-Rossolimo|Bowdler|Chekhover|Big Clamp)",
+   "intro": "Systemy anty-sycylijskie: zamknięta (2.Nc3 i g3), atak Grand Prix (f4 i Bc4 lub Bb5) oraz Rossolimo i wariant moskiewski (Bb5). Białe unikają teorii otwartej sycylijskiej.",
+   "idee": {
+    "w": "W zamkniętej g3, Bg2, d3, f4 i atak na skrzydle królewskim; w Rossolimo Bxc6 i gra przeciw zdwojonym pionkom.",
+    "b": "...g6 i ...Bg7, kontra na skrzydle hetmańskim (...b5); w Rossolimo para gońców."
+   }
+  },
+  {
+   "id": "syc-inne",
+   "tytul": "Sycylijska: pozostałe warianty",
+   "grupa": "sycylijska",
+   "strona": "b",
+   "reszta": "e4 c5",
+   "intro": "Pozostałe warianty sycylijskiej: obrona Nimzowitscha (2...Nf6), O'Kelly (2...a6), Katalimow, a także rzadkie drugie ruchy białych.",
+   "idee": {
+    "w": "Najprościej 3.c3 albo d4 z otwartym centrum.",
+    "b": "Elastyczność i zaskoczenie; trzeba znać główne odpowiedzi białych."
+   }
+  },
+  {
+   "id": "fr-winawer",
+   "tytul": "Francuska: wariant Winawera",
+   "grupa": "e4",
+   "strona": "b",
+   "wzorzec": "^French Defense: Winawer",
+   "intro": "Wariant Winawera (3.Nc3 Bb4) to najostrzejsza linia obrony francuskiej. Po 4.e5 c5 5.a3 Bxc3+ 6.bxc3 czarne mają lepszą strukturę, a białe parę gońców i szanse ataku na g7.",
+   "idee": {
+    "w": "Qg4 na g7, para gońców, a4 i Ba3, gra na skrzydle królewskim.",
+    "b": "...c5, ...Qa5 i ...Qc7, nacisk na c3 i a3; zatruty pionek po Qg4 i ...Qc7."
+   }
+  },
+  {
+   "id": "fr-klasyczna",
+   "tytul": "Francuska: klasyczna, Steinitz i Rubinstein",
+   "grupa": "e4",
+   "strona": "b",
+   "wzorzec": "^French Defense: (Classical|McCutcheon|Alekhine-Chatard|Steinitz|Rubinstein|Burn)",
+   "intro": "Wariant klasyczny (3.Nc3 Nf6) prowadzi do wariantu Steinitza po 4.e5 albo do ataku Alechina-Chatarda po 4.Bg5. Wariant Rubinsteina (3...dxe4) jest spokojniejszy.",
+   "idee": {
+    "w": "e5, f4 i Nf3 z atakiem na skrzydle królewskim; po Bg5 ostra walka o pionki.",
+    "b": "...c5 i ...Nc6 z naciskiem na d4; w Rubinsteinie ...Nd7 i ...Ngf6."
+   }
+  },
+  {
+   "id": "fr-tarrasch",
+   "tytul": "Francuska: wariant Tarrascha",
+   "grupa": "e4",
+   "strona": "b",
+   "wzorzec": "^French Defense: Tarrasch",
+   "intro": "Wariant Tarrascha (3.Nd2) unika związania Bb4. Czarne wybierają 3...c5 z izolowanym pionkiem albo 3...Nf6 z zamkniętą pozycją.",
+   "idee": {
+    "w": "Ngf3, Bd3 i Ne2, gra przeciw izolowanemu pionkowi d5.",
+    "b": "...c5, ...Nc6 i aktywne figury za izolowanego pionka; po 3...Nf6 ...c5 i ...Nc6."
+   }
+  },
+  {
+   "id": "fr-zaawansowana",
+   "tytul": "Francuska: wariant z wysunięciem",
+   "grupa": "e4",
+   "strona": "b",
+   "wzorzec": "^French Defense: (Advance|Wing Gambit|Milner-Barry)",
+   "intro": "Wariant z wysunięciem (3.e5) zamyka centrum. Białe zyskują przestrzeń, a czarne od razu atakują łańcuch pionków przez ...c5, ...Nc6 i ...Qb6.",
+   "idee": {
+    "w": "c3, Nf3, Bd3 albo Be2 i utrzymanie d4; gambit Milnera-Barry'ego.",
+    "b": "...c5, ...Nc6, ...Qb6 i nacisk na d4, potem ...f6. Uważaj na pułapkę z Bb5+ po ...Nxd4."
+   }
+  },
+  {
+   "id": "fr-inne",
+   "tytul": "Francuska: pozostałe systemy",
+   "grupa": "e4",
+   "strona": "b",
+   "reszta": "e4 e6",
+   "intro": "Pozostałe systemy przeciw obronie francuskiej: wariant wymienny (3.exd5), atak królewsko-indyjski (2.d3), 2.Qe2 Czigorina i gambity.",
+   "idee": {
+    "w": "Elastyczny rozwój: d3, Nd2, g3 i Bg2 w ataku królewsko-indyjskim.",
+    "b": "Symetryczny rozwój i aktywne figury w wariancie wymiennym."
+   }
+  },
+  {
+   "id": "ck-zaawansowana",
+   "tytul": "Caro-Kann: wariant z wysunięciem",
+   "grupa": "e4",
+   "strona": "b",
+   "wzorzec": "^Caro-Kann Defense: Advance",
+   "intro": "Wariant z wysunięciem (3.e5) zamyka centrum. Czarne rozwijają gońca na f5 przed ...e6, a białe szukają gry pionkami (system Shorta, ostre g4).",
+   "idee": {
+    "w": "Nf3, Be2 i c3 albo ostre Nc3 i g4 przeciw gońcowi f5.",
+    "b": "...Bf5, ...e6, ...c5 i ...Nc6, nacisk na d4."
+   }
+  },
+  {
+   "id": "ck-panow",
+   "tytul": "Caro-Kann: atak Panowa i wariant wymienny",
+   "grupa": "e4",
+   "strona": "b",
+   "wzorzec": "^Caro-Kann Defense: (Panov|Accelerated Panov|Exchange)",
+   "intro": "Atak Panowa (exd5 cxd5 c4) prowadzi do pozycji z izolowanym pionkiem d4. Wariant wymienny (exd5 cxd5 Bd3) jest spokojniejszy.",
+   "idee": {
+    "w": "Nc3, Nf3, Bg5 i aktywna gra figurami, d5 w dobrym momencie.",
+    "b": "...Nf6, ...e6 i blokada pola d5, wymiany figur."
+   }
+  },
+  {
+   "id": "ck-inne",
+   "tytul": "Caro-Kann: klasyczna, Karpow i pozostałe",
+   "grupa": "e4",
+   "strona": "b",
+   "reszta": "e4 c6",
+   "intro": "Klasyczna Caro-Kann (3.Nc3 dxe4 4.Nxe4 Bf5) i wariant Karpowa (4...Nd7) to solidne linie. Tu są też wariant fantazyjny (3.f3), atak dwóch skoczków i atak Hillbilly.",
+   "idee": {
+    "w": "h4-h5 przeciw gońcowi f5 i długa roszada; w wariancie Karpowa Ng5 i Qe2.",
+    "b": "...Bf5, ...e6, ...Nd7 i ...Ngf6; po Qe2 nie graj ...Ngf6, bo Nd6 to mat."
+   }
+  },
+  {
+   "id": "pirc-nowoczesna",
+   "tytul": "Obrona Pirca i nowoczesna",
+   "grupa": "e4",
+   "strona": "b",
+   "wzorzec": "^(Pirc Defense|Modern Defense|Robatsch|Pterodactyl|Rat Defense)",
+   "intro": "Obrona Pirca (1...d6 i ...Nf6) oraz nowoczesna (1...g6) oddają centrum, żeby je później zaatakować. Hipernowoczesne podejście z gońcem na g7.",
+   "idee": {
+    "w": "Atak 150 (Be3, Qd2, h4), atak austriacki (f4) albo spokojny rozwój z Nf3 i Be2.",
+    "b": "...g6, ...Bg7 i roszada, potem ...c5 albo ...e5 przeciw centrum."
+   }
+  },
+  {
+   "id": "aljechin",
+   "tytul": "Obrona Alechina",
+   "grupa": "e4",
+   "strona": "b",
+   "wzorzec": "^Alekhine Defense",
+   "intro": "Obrona Alechina (1...Nf6) zaprasza białe pionki do przodu, żeby je potem atakować. Atak czterech pionków to najostrzejsza próba białych.",
+   "idee": {
+    "w": "Wariant nowoczesny (4.Nf3), atak czterech pionków albo wymiana na d6.",
+    "b": "...d6 i ...Bg4, nacisk na e5, skoczek b6 przeciw c4."
+   }
+  },
+  {
+   "id": "skandynawska",
+   "tytul": "Obrona skandynawska",
+   "grupa": "e4",
+   "strona": "b",
+   "wzorzec": "^Scandinavian Defense",
+   "intro": "Obrona skandynawska (1...d5) od razu atakuje e4. Po 2.exd5 Qxd5 hetman wychodzi wcześnie, ale czarne mają prosty rozwój. 2...Nf6 to gambit z pułapkami dla obu stron.",
+   "idee": {
+    "w": "Nc3 z tempem na hetmana, d4, Nf3 i Bc4; gra przeciw wysuniętemu hetmanowi.",
+    "b": "...Qa5 albo ...Qd6, ...c6, ...Bf5 i ...e6: solidna struktura jak w Caro-Kann."
+   }
+  },
+  {
+   "id": "e4-inne",
+   "tytul": "Rzadkie odpowiedzi na 1.e4",
+   "grupa": "e4",
+   "strona": "b",
+   "reszta": "e4",
+   "intro": "Rzadkie odpowiedzi na 1.e4: obrona Owena (1...b6), Nimzowitscha (1...Nc6), św. Jerzego (1...a6), Borga (1...g5). Mało teorii i dużo pułapek.",
+   "idee": {
+    "w": "Duże centrum d4 i e4, szybki rozwój; w obronie Owena pilnuj pionka g2.",
+    "b": "Zaskoczenie i fianchetto; trzeba wiedzieć, jak nie dać się zmatować."
+   }
+  },
+  {
+   "id": "hgd-kontrgambity",
+   "tytul": "Kontrgambity: Albin, Czigorin i bałtycka",
+   "grupa": "d4",
+   "strona": "b",
+   "wzorzec": "^Queen's Gambit Declined: (Albin|Chigorin|Baltic|Marshall Defense|Austrian Defense|Zilbermints)",
+   "intro": "Kontrgambity przeciw gambitowi hetmańskiemu: Albina (2...e5), Czigorina (2...Nc6) i bałtycka (2...Bf5). Czarne oddają strukturę albo pionka za szybką grę figurami. Pułapka Laskera w kontrgambicie Albina kończy się promocją na skoczka.",
+   "idee": {
+    "w": "Przeciw kontrgambitowi Albina Nf3, g3 i Bg2, nigdy e3?; przeciw Czigorinowi Nc3 i e4.",
+    "b": "W kontrgambicie Albina pionek d4, ...Bg4, ...Qd7 i długa roszada; w Czigorinie ...Bg4 i nacisk na d4."
+   }
+  },
+  {
+   "id": "tarrasch",
+   "tytul": "Obrona Tarrascha i półtarrascha",
+   "grupa": "d4",
+   "strona": "b",
+   "wzorzec": "^Tarrasch Defense|^Queen's Gambit Declined: (Tarrasch|Semi-Tarrasch|Pseudo-Tarrasch)",
+   "intro": "Obrona Tarrascha (3...c5) i półtarrascha (...Nf6 i ...c5) to aktywne systemy z izolowanym pionkiem d5 albo wiszącymi pionkami: aktywne figury za statyczną słabość.",
+   "idee": {
+    "w": "g3 i Bg2 z naciskiem na d5 (system Schlechtera-Rubinsteina).",
+    "b": "...Nc6, ...Nf6, ...Be7, aktywne figury i ...d4 w dobrym momencie."
+   }
+  },
+  {
+   "id": "polslowianska",
+   "tytul": "Obrona półsłowiańska",
+   "grupa": "d4",
+   "strona": "b",
+   "wzorzec": "^Semi-Slav|^Queen's Gambit Declined: Semi-Slav",
+   "intro": "Obrona półsłowiańska (...c6 i ...e6) to jedna z najbogatszych obron: wariant merański (...dxc4 i ...b5), anty-merański (Qc2), ostry wariant Botwinnika i gambit Marshalla.",
+   "idee": {
+    "w": "e3 i Bd3 przeciw merańskiemu, Bg5 i e4 w wariancie Botwinnika, Qc2 w anty-merańskim.",
+    "b": "...dxc4 i ...b5, ...Bb7, ...a6 i ...c5; w wariancie Botwinnika ...dxc4 i ...b5."
+   }
+  },
+  {
+   "id": "hgd",
+   "tytul": "Gambit hetmański odrzucony",
+   "grupa": "d4",
+   "strona": "b",
+   "wzorzec": "^Queen's Gambit Declined|^Queen's Gambit$",
+   "intro": "Gambit hetmański odrzucony (2...e6) to klasyka: obrona ortodoksyjna, Laskera, Tartakowera, Cambridge Springs i wariant wymienny. Czarne mają solidną strukturę i walczą o uderzenie ...c5 albo ...e5. Pułapka słonia czeka na chciwe Nxd5.",
+   "idee": {
+    "w": "Bg5, e3, Nf3, Rc1, a w wariancie wymiennym atak mniejszościowy b4-b5.",
+    "b": "...Be7, roszada, ...h6 i ...b6 (Tartakower) albo ...Ne4 (Lasker), uwolnienie gry przez ...c5."
+   }
+  },
+  {
+   "id": "hgp",
+   "tytul": "Gambit hetmański przyjęty",
+   "grupa": "d4",
+   "strona": "w",
+   "wzorzec": "^Queen's Gambit Accepted",
+   "intro": "W gambicie hetmańskim przyjętym (2...dxc4) czarne biorą pionka, ale go nie trzymają, tylko szybko się rozwijają i uderzają ...c5.",
+   "idee": {
+    "w": "e3 albo e4, Bxc4, roszada i przewaga w centrum; karać próby trzymania pionka przez ...b5.",
+    "b": "...Nf6, ...e6, ...c5, ...a6 i ...b5, wymiana w centrum."
+   }
+  },
+  {
+   "id": "slowianska",
+   "tytul": "Obrona słowiańska",
+   "grupa": "d4",
+   "strona": "b",
+   "wzorzec": "^Slav Defense|^Slav Indian",
+   "intro": "Obrona słowiańska (2...c6) broni d5 pionkiem, nie zamykając gońca c8. Główna linia to 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5.",
+   "idee": {
+    "w": "a4 przeciw ...b5, e3 i Bxc4 albo e4; wariant wymienny dla spokojnej gry.",
+    "b": "...dxc4, ...Bf5 albo ...Bg4, ...e6 i ...Nbd7; system Schlechtera z ...g6."
+   }
+  },
+  {
+   "id": "katalonska",
+   "tytul": "Partia katalońska",
+   "grupa": "d4",
+   "strona": "w",
+   "wzorzec": "^Catalan Opening",
+   "intro": "Partia katalońska (d4, c4 i g3 z gońcem na g2) łączy gambit hetmański z fianchetto. Goniec g2 naciska długą przekątną, a białe często oddają pionka c4 na dłużej.",
+   "idee": {
+    "w": "Bg2, roszada, Qc2 albo Qa4+ i odzyskanie c4, nacisk na b7 i d5.",
+    "b": "...dxc4 i ...b5 albo ...a6, ...Bd7-c6; wersja zamknięta z ...c6 i ...Nbd7."
+   }
+  },
+  {
+   "id": "systemy-d4",
+   "tytul": "Systemy 1.d4: londyński, Colle, Torre, Trompowsky",
+   "grupa": "d4",
+   "strona": "w",
+   "wzorzec": "^(London System|Colle System|Torre Attack|Rapport-Jobava|Trompowsky|Richter-Veresov|Queen's Pawn Game|Queen's Pawn, Mengarini|Yusupov-Rubinstein|Indian Defense: (London System|Accelerated London System|Colle System))",
+   "intro": "Systemy po 1.d4 bez c4: londyński (Bf4), Colle (e3 i Bd3), Torre (Bg5), Jobava (Nc3 i Bf4) i Trompowsky (2.Bg5). Mało teorii i ten sam schemat przeciw wszystkiemu.",
+   "idee": {
+    "w": "Bf4, e3, Nf3, c3, Bd3, Nbd2 i roszada; potem e4 albo Ne5 z atakiem na skrzydle królewskim.",
+    "b": "...c5 i ...Qb6 przeciw Bf4 (nacisk na b2), ...Nh5 na gońca, symetryczny rozwój."
+   }
+  },
+  {
+   "id": "blackmar-diemer",
+   "tytul": "Gambit Blackmara-Diemera",
+   "grupa": "d4",
+   "strona": "w",
+   "wzorzec": "^Blackmar-Diemer",
+   "intro": "Gambit Blackmara-Diemera (1.d4 d5 2.e4 dxe4 3.Nc3 Nf6 4.f3) oddaje pionka za otwartą linię f i szybki atak. Ulubiony gambit graczy klubowych z pułapką Halosara.",
+   "idee": {
+    "w": "f3, Nxf3, Bd3, roszada i atak na h7 oraz linią f.",
+    "b": "Przyjąć (...exf3) i rozwijać się (...e6, ...Be7) albo oddać pionka z powrotem; nie zabierać hetmanem pionka d4 bez sprawdzenia."
+   }
+  },
+  {
+   "id": "gambity-d4-czarne",
+   "tytul": "Gambit Englunda i budapeszteński",
+   "grupa": "d4",
+   "strona": "b",
+   "wzorzec": "^(Englund Gambit|Indian Defense: Budapest)",
+   "intro": "Gambit Englunda (1.d4 e5) i budapeszteński (1.d4 Nf6 2.c4 e5) to próby czarnych odebrania inicjatywy. Pułapka Englunda i pułapka Kieningera kończą się matem.",
+   "idee": {
+    "w": "Utrzymać pionka e5 spokojnym rozwojem; w gambicie Englunda nie grać Bf4 bez sprawdzenia ...Qb4+.",
+    "b": "Odzyskać pionka e5 (...Ng4, ...Nc6, ...Bb4+) i szukać pułapek z ...Qb4+ i ...Nd3#."
+   }
+  },
+  {
+   "id": "d4d5-inne",
+   "tytul": "Pozostałe po 1.d4 d5",
+   "grupa": "d4",
+   "strona": "w",
+   "reszta": "d4 d5",
+   "intro": "Pozostałe pomysły po 1.d4 d5, w tym rzadkie gambity i systemy.",
+   "idee": {
+    "w": "Szybki rozwój i c4 w dobrym momencie.",
+    "b": "Solidne ...Nf6, ...e6 albo ...Bf5."
+   }
+  },
+  {
+   "id": "holenderska",
+   "tytul": "Obrona holenderska",
+   "grupa": "indyjskie",
+   "strona": "b",
+   "wzorzec": "^Dutch Defense",
+   "intro": "Obrona holenderska (1...f5) walczy o pole e4 i przygotowuje atak na skrzydle królewskim. Trzy systemy: leningradzki (...g6), stonewall (...d5, ...e6, ...c6) i klasyczny. Gambit Stauntona (2.e4) i pułapka z Qxh5+ czyhają na nieuważnych.",
+   "idee": {
+    "w": "g3, Bg2 i e4 w dobrym momencie; gambit Stauntona; przeciw stonewallowi wymiana ciemnopolowych gońców.",
+    "b": "...Nf6, ...e6 albo ...g6, roszada i atak ...Qe8-h5; kontrola pola e4."
+   }
+  },
+  {
+   "id": "kid",
+   "tytul": "Obrona królewsko-indyjska",
+   "grupa": "indyjskie",
+   "strona": "b",
+   "wzorzec": "^King's Indian Defense",
+   "intro": "W obronie królewsko-indyjskiej czarne oddają centrum, stawiają gońca na g7 i atakują pionkami ...e5 i ...f5. Ulubiona obrona Fischera i Kasparowa.",
+   "idee": {
+    "w": "Wariant klasyczny (Be2, roszada i d5 z grą na skrzydle hetmańskim c5), Sämisch (f3) albo fianchetto.",
+    "b": "...e5, ...Nh5 i ...f5 z atakiem na króla; po d5 pionki ...f5-f4 i ...g5."
+   }
+  },
+  {
+   "id": "grunfeld",
+   "tytul": "Obrona Grünfelda",
+   "grupa": "indyjskie",
+   "strona": "b",
+   "wzorzec": "^(Grünfeld|Neo-Grünfeld)",
+   "intro": "Obrona Grünfelda (...g6 i ...d5) pozwala białym zbudować duże centrum, żeby je zaatakować gońcem g7 i uderzeniem ...c5. Wariant wymienny to główna linia.",
+   "idee": {
+    "w": "Pełne centrum e4 i d4, Be3, Rc1 i d5 w dobrym momencie.",
+    "b": "...c5, ...Nc6 i ...Bg4, nacisk na d4 długą przekątną."
+   }
+  },
+  {
+   "id": "nimzo",
+   "tytul": "Obrona nimzoindyjska",
+   "grupa": "indyjskie",
+   "strona": "b",
+   "wzorzec": "^Nimzo-Indian",
+   "intro": "Obrona nimzoindyjska (3...Bb4) wiąże skoczka c3 i walczy o pole e4. Czarne często oddają gońca za skoczka, żeby zdwoić białym pionki.",
+   "idee": {
+    "w": "Qc2 (wariant klasyczny), e3 (Rubinstein) albo a3 (Sämisch): para gońców i centrum.",
+    "b": "Roszada, ...d5 albo ...c5, ...b6 i ...Bb7, kontrola e4 i gra przeciw pionkom c3 i c4."
+   }
+  },
+  {
+   "id": "hetm-ind",
+   "tytul": "Obrona hetmańsko-indyjska i bogoindyjska",
+   "grupa": "indyjskie",
+   "strona": "b",
+   "wzorzec": "^(Queen's Indian|Bogo-Indian|Pseudo Queen's Indian)",
+   "intro": "Obrona hetmańsko-indyjska (...b6) i bogoindyjska (3...Bb4+) to solidne systemy kontrolujące pole e4. W bogoindyjskiej czyha pułapka Monticellego.",
+   "idee": {
+    "w": "g3 i Bg2 przeciw fianchetto czarnych, a3 albo Qc2 z planem e4.",
+    "b": "...Bb7 albo ...Ba6, ...Be7, ...d5 albo ...c5; w bogoindyjskiej ...Bxd2+ i ...d6 z ...e5."
+   }
+  },
+  {
+   "id": "benoni-benko",
+   "tytul": "Benoni i gambit wołżański",
+   "grupa": "indyjskie",
+   "strona": "b",
+   "wzorzec": "^(Benoni Defense|Benko Gambit|Blumenfeld)",
+   "intro": "Nowoczesna Benoni (...c5 i ...e6) daje czarnym większość na skrzydle hetmańskim i aktywne figury. Gambit wołżański (Benko, ...b5) oddaje pionka za trwały nacisk na liniach a i b.",
+   "idee": {
+    "w": "e4, f4 i e5 w Benoni; w gambicie wołżańskim oddać pionka z powrotem albo trzymać go i bronić a2 oraz b2.",
+    "b": "W Benoni ...Re8, ...Na6-c7 i ...b5; w gambicie wołżańskim ...g6, ...Bg7 i wieże na liniach a i b."
+   }
+  },
+  {
+   "id": "indyjskie-inne",
+   "tytul": "Staroindyjska i inne obrony indyjskie",
+   "grupa": "indyjskie",
+   "strona": "b",
+   "reszta": "d4 Nf6",
+   "intro": "Pozostałe obrony indyjskie: staroindyjska (...d6 i ...e5 bez fianchetto), obrona indyjska wschodnia i rzadkie gambity po 1.d4 Nf6.",
+   "idee": {
+    "w": "c4, Nc3, e4 i przewaga przestrzeni.",
+    "b": "...d6, ...Nbd7, ...e5 i solidna struktura."
+   }
+  },
+  {
+   "id": "d4-inne",
+   "tytul": "Rzadkie odpowiedzi na 1.d4",
+   "grupa": "indyjskie",
+   "strona": "b",
+   "reszta": "d4",
+   "intro": "Rzadkie odpowiedzi na 1.d4: obrona polska (...b5), Owena (...b6), Horwitza (...e6), kangurza i inne. Dobre na zaskoczenie, ale wymagają znajomości pułapek.",
+   "idee": {
+    "w": "e4 i duże centrum.",
+    "b": "Fianchetto i kontrola pola e4."
+   }
+  },
+  {
+   "id": "angielska-sym",
+   "tytul": "Angielska: wariant symetryczny",
+   "grupa": "skrzydlowe",
+   "strona": "w",
+   "wzorzec": "^English Opening: Symmetrical",
+   "intro": "Wariant symetryczny partii angielskiej (1.c4 c5) prowadzi do pozycji manewrowych z fianchetto obu stron, struktury Maroczy i pozycji jeża.",
+   "idee": {
+    "w": "g3, Bg2, Nc3, Nf3 i d4 w dobrym momencie, nacisk na d5 i b7.",
+    "b": "Symetria z ...Nc6, ...g6 i ...Bg7 albo jeż (...b6, ...e6, ...d6)."
+   }
+  },
+  {
+   "id": "angielska-e5",
+   "tytul": "Angielska: 1...e5 (odwrócona sycylijska)",
+   "grupa": "skrzydlowe",
+   "strona": "w",
+   "wzorzec": "^English Opening: (King's English|Closed|Four Knights|Carls-Bremen|Bremen|Drill|Achilles|Great Snake)",
+   "intro": "Po 1.c4 e5 białe grają odwróconą sycylijską z tempem więcej. Najważniejsze są system czterech skoczków, wariant zamknięty z g3 i system bremeński.",
+   "idee": {
+    "w": "g3, Bg2, Nc3, d3 i e4 albo Rb1 i b4 na skrzydle hetmańskim.",
+    "b": "...Nc6, ...g6, ...Bg7 i ...f5 z atakiem na skrzydle królewskim albo ...Nf6 i ...Bb4."
+   }
+  },
+  {
+   "id": "angielska-inne",
+   "tytul": "Angielska: indyjska, Agincourt i inne",
+   "grupa": "skrzydlowe",
+   "strona": "w",
+   "reszta": "c4",
+   "intro": "Inne odpowiedzi na 1.c4: indyjska (1...Nf6), Agincourt (...e6 i ...d5), skandynawska (...d5) i jeż. Często przechodzą w debiuty po 1.d4.",
+   "idee": {
+    "w": "Nc3, g3 i Bg2 albo d4 z przejściem do gambitu hetmańskiego.",
+    "b": "...Nf6, ...e6 i ...d5 albo ...g6 i ...Bg7 z planem ...e5."
+   }
+  },
+  {
+   "id": "bird-larsen",
+   "tytul": "Partia Birda i atak Larsena",
+   "grupa": "skrzydlowe",
+   "strona": "w",
+   "wzorzec": "^(Bird Opening|Nimzo-Larsen Attack)",
+   "intro": "Partia Birda (1.f4) i atak Nimzowitscha-Larsena (1.b3) to asymetryczne debiuty skrzydłowe. Gambit Froma (1.f4 e5) kryje pułapkę z matem w kilku ruchach.",
+   "idee": {
+    "w": "Bird: Nf3, e3, Be2 i kontrola pola e5; Larsen: Bb2 i nacisk długą przekątną.",
+    "b": "Przeciw Birdowi gambit Froma albo ...d5 i ...g6; przeciw Larsenowi ...e5 i ...Nc6."
+   }
+  },
+  {
+   "id": "reti-kia",
+   "tytul": "Réti i atak królewsko-indyjski",
+   "grupa": "skrzydlowe",
+   "strona": "w",
+   "reszta": "Nf3",
+   "intro": "Partia Rétiego (1.Nf3 i c4) i atak królewsko-indyjski (Nf3, g3, Bg2, d3, e4) to elastyczne, hipernowoczesne systemy. Gambit Tennisona i pułapka Brigga też zaczynają się od 1.Nf3.",
+   "idee": {
+    "w": "g3, Bg2, roszada i c4 albo d3, Nbd2 i e4 z atakiem na skrzydle królewskim.",
+    "b": "...d5, ...Nf6, ...c6 albo ...e6 i solidne centrum."
+   }
+  },
+  {
+   "id": "rzadkie-biale",
+   "tytul": "Rzadkie debiuty białych",
+   "grupa": "skrzydlowe",
+   "strona": "w",
+   "reszta": "",
+   "intro": "Rzadkie debiuty białych: partia polska (1.b4), Grob (1.g4), węgierska (1.g3), Van Geet (1.Nc3) i inne. Mało teorii, dużo niespodzianek.",
+   "idee": {
+    "w": "Jeden plan i konsekwencja; Grob tylko ze znajomością pułapek.",
+    "b": "Zająć centrum (...e5 i ...d5) i spokojnie się rozwijać."
+   }
+  }
+ ]
+}

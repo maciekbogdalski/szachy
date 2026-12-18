@@ -1,0 +1,170 @@
+[
+ {
+  "id": "szewski",
+  "tytul": "Mat szewski",
+  "ruchy": "e4 e5 Bc4 Nc6 Qh5 Nf6 Qxf7#",
+  "blad": 5,
+  "opis": "Hetman i goniec atakują f7, którego broni tylko król. Po 3...Nf6?? mat jest natychmiast; 3...g6 albo 3...Qe7 broni."
+ },
+ {
+  "id": "glupca",
+  "tytul": "Mat głupca",
+  "ruchy": "f3 e5 g4 Qh4#",
+  "blad": 2,
+  "opis": "Najszybszy mat w szachach: po f3 i g4 przekątna e1-h4 jest otwarta."
+ },
+ {
+  "id": "legal",
+  "tytul": "Pułapka Légala",
+  "ruchy": "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#",
+  "blad": 9,
+  "opis": "Goniec g4 związuje skoczka tylko pozornie. Białe oddają hetmana, a po 5...Bxd1?? goniec i dwa skoczki dają mata."
+ },
+ {
+  "id": "blackburne",
+  "tytul": "Pułapka Blackburne'a",
+  "ruchy": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#",
+  "blad": 8,
+  "opis": "Czarne zostawiają pionka e5. Po chciwym 4.Nxe5? Qg5! i 5.Nxf7?? hetman bierze g2, a skoczek daje mata na f3."
+ },
+ {
+  "id": "noe",
+  "tytul": "Arka Noego",
+  "ruchy": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4 c5 Qd5 Be6 Qc6+ Bd7 Qd5 c4",
+  "blad": 14,
+  "opis": "Hetman bierze pionka d4, a wtedy ...c5 i ...c4 zamykają gońca b3: białe tracą figurę."
+ },
+ {
+  "id": "slon",
+  "tytul": "Pułapka słonia",
+  "ruchy": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8",
+  "blad": 10,
+  "opis": "Skoczek f6 jest związany tylko pozornie. Po 6.Nxd5?? Nxd5! 7.Bxd8 Bb4+ czarne odzyskują hetmana i mają figurę więcej."
+ },
+ {
+  "id": "lasker",
+  "tytul": "Pułapka Laskera",
+  "ruchy": "d4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3 Bxb4 exf2+ Ke2 fxg1=N+ Ke1 Qh4+",
+  "blad": 10,
+  "opis": "W kontrgambicie Albina po 6.Bxb4?? pionek bije exf2+ i promuje się na skoczka z szachem."
+ },
+ {
+  "id": "englund",
+  "tytul": "Pułapka Englunda",
+  "ruchy": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3 Qc1#",
+  "blad": 10,
+  "opis": "Hetman zabiera b2, a po 6.Bc3?? goniec b4 związuje gońca c3 i hetman daje mata na c1."
+ },
+ {
+  "id": "kieninger",
+  "tytul": "Pułapka Kieningera",
+  "ruchy": "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 axb4 Nd3#",
+  "blad": 14,
+  "opis": "W gambicie budapeszteńskim białe zabierają gońca, a skoczek daje mata zduszonego na d3: pionek e2 jest związany hetmanem e7."
+ },
+ {
+  "id": "halosar",
+  "tytul": "Pułapka Halosara",
+  "ruchy": "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4 Be3 Qb4 O-O-O Bg4 Nb5 Bxf3 Nxc7#",
+  "blad": 15,
+  "opis": "W gambicie Blackmara-Diemera białe oddają hetmana, a po 8...Bxf3?? skoczek daje mata na c7, bo linia d jest otwarta."
+ },
+ {
+  "id": "syberyjska",
+  "tytul": "Pułapka syberyjska",
+  "ruchy": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2 Ng4 h3 Nd4 Nxd4 Qh2#",
+  "blad": 16,
+  "opis": "W gambicie Smitha-Morry skoczek g4 i hetman c7 celują w h2. Po 9.h3?? Nd4! hetman białych jest atakowany, a Nxd4 pozwala na Qh2#."
+ },
+ {
+  "id": "magnus-smith",
+  "tytul": "Pułapka Magnusa Smitha",
+  "ruchy": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bc4 g6 Nxc6 bxc6 e5 dxe5 Bxf7+ Kxf7 Qxd8",
+  "blad": 15,
+  "opis": "Po 8.e5 czarne nie mogą brać 8...dxe5??, bo Bxf7+ odciąga króla i linia d otwiera się na hetmana."
+ },
+ {
+  "id": "caro-nd6",
+  "tytul": "Mat na d6 w Caro-Kann",
+  "ruchy": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6 Nd6#",
+  "blad": 9,
+  "opis": "Po 5.Qe2 ruch 5...Ngf6?? to błąd: pionek e7 jest związany hetmanem e2, więc Nd6 daje mata zduszonego."
+ },
+ {
+  "id": "francuska-bb5",
+  "tytul": "Pułapka w wariancie z wysunięciem",
+  "ruchy": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4 Bb5+",
+  "blad": 13,
+  "opis": "Pionek d4 wygląda na wiszący, ale po ...Nxd4 i ...Qxd4 goniec daje szacha z b5 i odsłania atak hetmana d1 na hetmana czarnych."
+ },
+ {
+  "id": "holenderska-qh5",
+  "tytul": "Pułapka w obronie holenderskiej",
+  "ruchy": "d4 f5 Bg5 h6 Bh4 g5 Bg3 f4 e3 h5 Bd3 Rh6 Qxh5+ Rxh5 Bg6#",
+  "blad": 11,
+  "opis": "Czarne gonią gońca pionkami i odsłaniają króla. Po 6...Rh6?? hetman oddaje się na h5, a goniec daje mata na g6."
+ },
+ {
+  "id": "from",
+  "tytul": "Pułapka w gambicie Froma",
+  "ruchy": "f4 e5 fxe5 d6 exd6 Bxd6 Nc3 Qh4+ g3 Qxg3+ hxg3 Bxg3#",
+  "blad": 6,
+  "opis": "W gambicie Froma 4.Nc3?? przegrywa od razu: hetman oddaje się na g3, a goniec daje mata."
+ },
+ {
+  "id": "damiano",
+  "tytul": "Obrona Damiano",
+  "ruchy": "e4 e5 Nf3 f6 Nxe5 fxe5",
+  "blad": 5,
+  "opis": "Obrona Damiano osłabia króla. Po 3.Nxe5! nie wolno brać 3...fxe5??, bo Qh5+ rozbija pozycję czarnego króla."
+ },
+ {
+  "id": "brigg",
+  "tytul": "Pułapka Brigga",
+  "ruchy": "Nf3 d5 e4 dxe4 Ng5 Nf6 d3 exd3 Bxd3 h6 Nxf7 Kxf7 Bg6+ Kxg6 Qxd8",
+  "blad": 9,
+  "opis": "W gambicie Tennisona 5...h6?? pozwala na 6.Nxf7! Kxf7 7.Bg6+!, a potem hetman d8 spada."
+ },
+ {
+  "id": "fischer-reshevsky",
+  "tytul": "Pułapka w przyspieszonym smoku",
+  "ruchy": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 Na5 e5 Ne8 Bxf7+ Kxf7 Ne6 dxe6 Qxd8",
+  "blad": 15,
+  "opis": "Po 8...Na5? 9.e5! skoczek musi uciekać, a 10.Bxf7+ i 11.Ne6 zabiera hetmana (Fischer – Reshevsky, 1958)."
+ },
+ {
+  "id": "petrow-nc6",
+  "tytul": "Odsłonięty szach w obronie rosyjskiej",
+  "ruchy": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+",
+  "blad": 7,
+  "opis": "Symetryczne 3...Nxe4? jest błędem: po 4.Qe2 ruch 4...Nf6?? przegrywa hetmana po odsłoniętym szachu 5.Nc6+."
+ },
+ {
+  "id": "krolewski-qh4",
+  "tytul": "Pułapka w gambicie królewskim odrzuconym",
+  "ruchy": "e4 e5 f4 Bc5 fxe5 Qh4+ g3 Qxe4+",
+  "blad": 4,
+  "opis": "Po 2...Bc5 białe nie mogą brać 3.fxe5??: hetman daje szacha z h4, bierze e4 z szachem i zabiera wieżę h1."
+ },
+ {
+  "id": "stafford",
+  "tytul": "Pułapka Stafforda",
+  "ruchy": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 Bxd8 Bxf2+ Ke2 Bg4#",
+  "blad": 10,
+  "opis": "W gambicie Stafforda 6.Bg5?? przegrywa: 6...Nxe4! i po zabraniu hetmana gońce dają mata."
+ },
+ {
+  "id": "mortimer",
+  "tytul": "Pułapka Mortimera",
+  "ruchy": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Ne7 Nxe5 c6 Ba4 Qa5+ c3 Qxe5",
+  "blad": 8,
+  "opis": "Ruch 4...Ne7 wygląda na błąd, ale po chciwym 5.Nxe5? c6 i ...Qa5+ czarne zabierają skoczka e5."
+ },
+ {
+  "id": "wedka",
+  "tytul": "Wędka",
+  "ruchy": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3 h5 hxg4",
+  "blad": 10,
+  "opis": "Skoczek g4 jest przynętą. Po 6.hxg4?? hxg4 linia h otwiera się dla wieży i hetmana."
+ }
+]

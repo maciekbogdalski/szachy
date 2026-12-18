@@ -1,0 +1,41 @@
+# Biblioteka debiutów: drzewa teorii wszystkich debiutów z lichess-org/chess-openings, błędy z karą i pułapki, oceny Stockfisha.
+# Zapisuje debiuty/bib/*.json. Uruchamia się ręcznie (Actions → Biblioteka → Run workflow) po zmianie kursów, pułapek albo generatora.
+name: Biblioteka
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: biblioteka
+jobs:
+  buduj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: sudo apt-get update -q && sudo apt-get install -y -q stockfish
+      - run: git clone --depth 1 https://github.com/lichess-org/chess-openings /tmp/chess-openings
+      - run: npm install --no-save chess.js@0.10.3
+      - uses: actions/cache@v4
+        with:
+          path: narzedzia/.cache-sf.json
+          key: sf-${{ github.run_id }}
+          restore-keys: sf-
+      - run: node narzedzia/biblioteka.mjs
+        env:
+          OPENINGS_DIR: /tmp/chess-openings
+          STOCKFISH: /usr/games/stockfish
+          WORKERS: 4
+      - name: Zapisz bibliotekę
+        run: |
+          git config user.name "biblioteka"
+          git config user.email "biblioteka@users.noreply.github.com"
+          git add debiuty/bib
+          if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
+          git commit -m "Biblioteka debiutów"
+          git pull --rebase
+          git push
+          curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/pages/builds || true
