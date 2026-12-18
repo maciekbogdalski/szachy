@@ -28,8 +28,8 @@ const both = f => [0, 1].map(f);
 
 // EKRAN
 let part = store.get("part-stat", "ogolnie");
-function stats() { const P = { ogolnie: ["Ogólnie", general], otwarcia: ["Otwarcia", openings], bledy: ["Błędy", mistakes] }; if (!P[part]) part = "ogolnie";
-  return `<section class="first top"><h1>Statystyki</h1><div class="seg" role="group" aria-label="Dział">${Object.entries(P).map(([k, x]) => `<button data-part="${k}" aria-pressed="${k === part}">${x[0]}</button>`).join("")}</div></section>${played().length ? P[part][1]() : `<section><p class="soft">Nagraj partię, a pojawią się tu otwarcia, dokładność i błędy.</p></section>`}`; }
+function stats() { const P = { ranking: ["Ranking", rankView], ogolnie: ["Ogólnie", general], otwarcia: ["Otwarcia", openings], bledy: ["Błędy", mistakes] }; if (!P[part]) part = "ogolnie";
+  return `<section class="first top"><h1>Statystyki</h1><div class="seg" role="group" aria-label="Dział">${Object.entries(P).map(([k, x]) => `<button data-part="${k}" aria-pressed="${k === part}">${x[0]}</button>`).join("")}</div></section>${played().length || part === "ranking" ? P[part][1]() : `<section><p class="soft">Nagraj partię, a pojawią się tu otwarcia, dokładność i błędy.</p></section>`}`; }
 const noEval = `<section><p class="soft">Silnik w telefonie jeszcze ocenia partie. Zostaw aplikację otwartą na minutę.</p></section>`;
 
 // OGÓLNIE
