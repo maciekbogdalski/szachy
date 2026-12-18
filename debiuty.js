@@ -5,21 +5,14 @@
 const Deb = (() => {
   const COL = { G: "#2fae67", R: "#e5533b", B: "#3d8be0", Y: "#f6c150" }, NAG = { "!!": "brill", "!": "great", "?!": "inacc", "?": "mist", "??": "blund" };
   const KIND_NAME = { idea: "Idea", linia: "Linia", gambit: "Gambit", pulapka: "Pułapka" }, GAP = [1, 3, 7, 16, 35, 80], SPEEDS = [1, 1.25, 1.5, .75];
-  const START_FEN = new Chess().fen(), cache = {}, dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  const START_FEN = KURS_START, cache = {}, dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
   const fenOf = moves => { const c = new Chess(); for (const s of moves.replace(/\d+\.(\.\.)?/g, " ").split(/\s+/).filter(Boolean)) c.move(s); return c.fen(); };
   const kursOf = id => { if (cache[id]) return cache[id]; const c = KURSY.find(k => k.id === id); if (!c) return null; return (cache[id] = { ...c, keyFen: fenOf(c.key), lessons: c.lessons.map((L, n) => ({ ...L, n, lines: kursLinie(L) })) }); };
   const all = () => KURSY.map(k => kursOf(k.id));
   const moveNo = s => `${Math.ceil(s.ply / 2)}${s.color === "w" ? "." : "…"}`;
   const mark = nag => NAG[nag] ? kindMark(NAG[nag]) : nag === "!?" ? `<svg class="kind" viewBox="0 0 24 24" aria-hidden="true"><rect x=".8" y="1.8" width="22.400" height="22" rx="7.600" fill="#0000003d"/><rect x=".8" y=".5" width="22.400" height="22" rx="7.600" fill="#8a63d2"/><text x="12" y="16.700" text-anchor="middle" style="fill:#fff;font:850 14px Archivo,system-ui;font-stretch:84%">!?</text></svg>` : "";
 
-  // Film lekcji: kolejne linie sklejone w jedną taśmę. Druga linia zaczyna się od cofnięcia do miejsca, w którym się rozchodzą.
-  function track(L) { if (L.track) return L.track; const out = []; let prev = null;
-    L.lines.forEach((x, li) => { let from = 0; const sans = x.steps.filter(s => s.san);
-      if (prev) { const a = prev.steps.filter(s => s.san).map(s => s.san); let k = 0; while (k < a.length && k < sans.length && a[k] === sans[k].san) k++; from = x.steps.indexOf(sans[k]); if (from < 0) from = x.steps.length;
-        const side = x.who !== prev.who ? (x.who === "w" ? "Teraz od strony białych. " : x.who === "b" ? "Teraz od strony czarnych. " : "") : "";
-        out.push({ li, san: null, back: true, fen: k ? sans[k - 1].fen : START_FEN, text: `${side}Wracamy do pozycji przed ruchem ${Math.floor(k / 2) + 1}${k % 2 ? " czarnych" : ""}.`, cal: [], csl: [] }); }
-      x.steps.slice(from).forEach(s => out.push({ ...s, li })); prev = x; });
-    return (L.track = out); }
+  const track = L => kursTasma(L);
   const frameMs = f => (f.text ? 1500 + f.text.length * 58 : 650) + (f.boom ? 1400 : 0);
   const lessonMs = L => track(L).reduce((a, f) => a + frameMs(f), 0), clock = ms => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
@@ -45,6 +38,7 @@ const Deb = (() => {
     return `<section class="top deb"><h1>Debiuty</h1><p class="soft">Lekcje z lektorem jak na filmie: warianty, gambity i pułapki. Potem trening linii z powtórkami.</p></section>
       ${q.due.length ? `<div class="ask due"><span><b>Do powtórki: ${pl(q.due.length, "linia", "linie", "linii")}</b><span class="sm">Najlepiej dziś, póki pamiętasz.</span></span><a class="btn dark" href="#cwicz-due">Powtórz</a></div>` : ""}
       <div class="shelf" role="list">${all().map(cover).join("")}</div>
+      <section class="tight"><button class="keys-card" id="keys-open"><span><b>Lektor i trener</b><span class="sm soft">${{ nagrania: "Lektor ElevenLabs gotowy", elevenlabs: "Lektor ElevenLabs z kluczem w telefonie", system: "Czyta głos telefonu", off: "Lektor wyłączony" }[Lektor.mode()]}. ${Trener.on() ? "Trener Opus włączony." : "Trener Opus czeka na klucz."}</span></span>${icon(I.next)}</button></section>
       <section><h2>Pułapki</h2><p class="sm soft">Każda z odpowiedzią, jak się w nią nie dać złapać.</p><div class="traps">${traps.map(({ c, L }) => `<a href="#lekcja-${c.id}-${L.n}" style="--tone:${c.tone}"><span>${esc(L.t)}</span><span class="sm soft">${esc(c.name)}</span></a>`).join("")}</div></section>`; }
 
   // EKRAN: kurs
@@ -61,14 +55,10 @@ const Deb = (() => {
       <section class="foot"><p class="sm soft">Linie sprawdzone silnikiem Stockfish. Źródła: Wikipedia, Lichess, chess.com i książki o debiutach.</p></section>`; }
 
   // LEKTOR. Polski głos z telefonu; ruchy czytane po polsku ("skoczek bije f7, szach").
-  let voice = null; const pickVoice = () => { try { const v = speechSynthesis.getVoices().filter(v => /^pl/i.test(v.lang)); voice = v.find(v => /premium|enhanced|ulepsz/i.test(v.name)) ?? v.find(v => /zosia|ewa|paulina/i.test(v.name)) ?? v[0] ?? null; } catch {} };
-  if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.addEventListener?.("voiceschanged", pickVoice); }
-  const sayMove = s => { const t = s.san; let r; if (t.startsWith("O-O-O")) r = "długa roszada"; else if (t.startsWith("O-O")) r = "krótka roszada"; else { const m = t.match(/^([NBRQK])?[a-h]?[1-8]?(x)?([a-h][1-8])(?:=([NBRQ]))?/); r = `${m[1] ? PIECE_PL[m[1]] : "pionek"}${m[2] ? " bije" : ""} ${m[3]}${m[4] ? ", promocja na " + { N: "skoczka", B: "gońca", R: "wieżę", Q: "hetmana" }[m[4]] : ""}`; } return r + (t.includes("#") ? ", mat" : t.includes("+") ? ", szach" : ""); };
-  const lektor = () => store.get("lektor", true) && "speechSynthesis" in window, speed = () => store.get("tempo-lekcji", 1);
-  const hush = () => { try { speechSynthesis.cancel(); } catch {} };
-  const speak = (text, lead = 0) => new Promise(ok => { if (!lektor() || !text) return ok(false); pickVoice(); let end = false; const fin = () => { if (!end) { end = true; ok(true); } };
-    try { const u = new SpeechSynthesisUtterance(text); u.lang = "pl-PL"; if (voice) u.voice = voice; u.rate = Math.min(1.4, speed()); u.onend = u.onerror = fin; u.onboundary = e => sung(e.charIndex - lead); hush(); speechSynthesis.speak(u); P && (P.utt = u); } catch { fin(); }
-    setTimeout(fin, 2500 + text.length * 95 / speed()); });
+  const sayMove = s => kursRuch(s.san);
+  const lektor = () => Lektor.on() && Lektor.mode() !== "off", speed = () => store.get("tempo-lekcji", 1);
+  const hush = () => Lektor.stop();
+  const speak = (text, lead = 0) => Lektor.say(text, { speed: speed(), onChar: i => sung(i - lead) });
 
   // ODTWARZACZ LEKCJI
   let P = null; const nap = ms => new Promise(f => setTimeout(f, ms));
@@ -76,10 +66,10 @@ const Deb = (() => {
     return `<div class="fit lesson" style="--tone:${c.tone}"><div class="bar two"><a href="#kurs-${c.id}" aria-label="Wróć do kursu">${icon(I.back)}</a><div><b>${esc(L.t)}</b><span class="sm soft">${esc(c.name)}, lekcja ${n + 1} z ${c.lessons.length}</span></div><span><button id="k-speed" class="pill" aria-label="Tempo lekcji">${String(speed()).replace(".", ",")}×</button></span></div>
       <div class="lstage"><div id="kboard"></div><button class="kposter" id="k-start"><span class="kp-play">${icon(I.play)}</span><b>${esc(L.t)}</b><span class="sm">${KIND_NAME[L.k]}, ${clock(lessonMs(L))}${T.some(f => f.ask) ? `, ${pl(T.filter(f => f.ask).length, "pytanie", "pytania", "pytań")} do Ciebie` : ""}</span></button><div class="stamp" id="k-stamp" hidden></div></div>
       <div class="tl" id="k-tl" aria-label="Postęp lekcji">${T.map((f, i) => `<i data-i="${i}" class="${f.ask ? "q" : ""}${f.boom ? " x" : ""}${f.back ? " b" : ""}${f.text ? "" : " s"}"></i>`).join("")}</div>
-      <div class="cap" id="k-cap" aria-live="polite"><span id="k-chip" class="chip"></span><p id="k-text"></p></div>
+      <div class="cap" id="k-cap" aria-live="polite"><span id="k-chip" class="chip"></span><p id="k-text"></p></div><div class="kask"><button class="pill" id="k-coach">${icon(COACH)}Zapytaj trenera o tę pozycję</button></div>
       <div class="kend" id="k-end" hidden></div></div>
       <div class="deck" id="k-deck"><button id="k-first" aria-label="Od początku">${icon(I.first)}</button><button id="k-prev" aria-label="Krok wstecz">${icon(I.back)}</button><button id="k-play" class="wide" aria-label="Odtwarzaj">${icon(I.play)}</button><button id="k-next" aria-label="Krok dalej">${icon(I.next)}</button><button id="k-voice" aria-label="Lektor" aria-pressed="${lektor()}">${icon(VOICE)}</button></div>`; }
-  const VOICE = "M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.600 7.600 0 0 1 0 11";
+  const VOICE = "M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.600 7.600 0 0 1 0 11", COACH = "M4 5h16v11H9l-5 4zM8 9.500h8M8 12.500h5";
 
   function startLesson(id, n) { stop(); const c = kursOf(id), L = c?.lessons[n]; if (!L) return; const box = $("#kboard");
     P = { c, L, T: track(L), i: 0, play: false, run: 0, solved: new Set(), asking: null, flip: null, chess: new Chess() };
@@ -102,7 +92,8 @@ const Deb = (() => {
   function sung(at) { const t = $("#k-text"); if (!t || !P) return; let n = 0; for (const s of t.children) { s.classList.toggle("said", n <= at); n += s.textContent.length; } }
   function paintTl() { const tl = $("#k-tl"); if (!tl || !P) return; [...tl.children].forEach((e, k) => e.classList.toggle("on", k <= P.i)); }
   function paintPlay() { const b = $("#k-play"); if (!b) return; b.innerHTML = icon(P?.play ? I.pause : I.play); b.setAttribute("aria-label", P?.play ? "Pauza" : "Odtwarzaj"); $("#k-prev").disabled = !P || P.i === 0; $("#k-next").disabled = !P || P.i >= P.T.length - 1; $("#k-first").disabled = !P || P.i === 0; }
-  async function dwell(f, me) { const sp = speed(); if (lektor() && (f.text || f.san)) { const lead = f.san ? sayMove(f) + ". " : "", text = lead + (f.text || ""); if (f.text) { await nap(260 / sp); if (me !== P?.run) return; await speak(text, lead.length); await nap(380 / sp); return; } }
+  async function dwell(f, me) { const sp = speed(), m = kursMowa(f); for (let k = 1; k <= 2; k++) { const nx = P.T[P.i + k]; if (nx) Lektor.prefetch(nx.ask ? kursPytanie(nx) : kursMowa(nx).text, sp); }
+    if (lektor() && m.text) { await nap(260 / sp); if (me !== P?.run) return; await speak(m.text, m.lead); await nap(380 / sp); return; }
     await nap(frameMs(f) / sp); }
   async function run() { if (!P) return; const me = ++P.run; P.play = true; paintPlay(); $("#k-text") && ($("#k-text").className = lektor() ? "talk" : "read");
     while (P && P.play && me === P.run) { await dwell(P.T[P.i], me); if (!P || me !== P.run || !P.play) return; if (P.i >= P.T.length - 1) return finish();
@@ -112,14 +103,17 @@ const Deb = (() => {
 
   // Pytanie: pozycja sprzed ruchu, uczeń sam gra. Druga pomyłka pokazuje strzałkę.
   function askAt(i) { const f = P.T[i]; pause(); show(i - 1); P.asking = { i, tries: 0 }; P.chess.load(P.T[i - 1].fen); P.b.tint([]); const side = f.color === "w" ? "białych" : "czarnych";
-    caption(f, "Twój ruch", f.ask === true ? `Ruch ${side}. Znajdź go sam.` : f.ask); $("#k-deck").classList.add("asking"); deckAsk(true); Snd.go("hint"); speak(f.ask === true ? `Twój ruch. Znajdź ruch ${side}.` : "Twój ruch. " + f.ask); }
+    caption(f, "Twój ruch", f.ask === true ? `Ruch ${side}. Znajdź go sam.` : f.ask); $("#k-deck").classList.add("asking"); deckAsk(true); Snd.go("hint"); speak(kursPytanie(f)); }
   function deckAsk(on) { const d = $("#k-deck"); if (!d) return; d.classList.toggle("asking", on); $("#k-play").innerHTML = on ? "<span>Pokaż</span>" : icon(P?.play ? I.pause : I.play); $("#k-next").innerHTML = on ? "<span>Podpowiedź</span>" : icon(I.next); $("#k-next").disabled = false; }
   function cancelAsk() { if (!P?.asking) return; P.asking = null; deckAsk(false); }
   async function answer(m) { const a = P?.asking; if (!a) return; const f = P.T[a.i], alt = f.alt?.find(x => x.san === m.san || x.san === m.san.replace(/[+#]/g, ""));
     if (m.san === f.san) return solved(a, true);
-    if (alt) { P.asking = null; deckAsk(false); P.chess.move(m.san); P.b.set(P.chess.fen(), { mv: { from: m.from, to: m.to }, ms: 260 }); caption(f, "Też dobrze", alt.text); Snd.go("hint"); speak("Też dobrze. " + alt.text); await nap(2600 / speed()); if (!P || P.i !== a.i - 1) return; P.b.set(P.T[a.i - 1].fen, { ms: 260 }); await nap(420); P.asking = a; return solved(a, false); }
+    if (alt) { P.asking = null; deckAsk(false); P.chess.move(m.san); P.b.set(P.chess.fen(), { mv: { from: m.from, to: m.to }, ms: 260 }); caption(f, "Też dobrze", alt.text); Snd.go("hint"); speak("Też dobrze. " + kursGlos(alt.text)); await nap(2600 / speed()); if (!P || P.i !== a.i - 1) return; P.b.set(P.T[a.i - 1].fen, { ms: 260 }); await nap(420); P.asking = a; return solved(a, false); }
     a.tries++; Snd.go("bad"); P.b.set(P.T[a.i - 1].fen, { ms: 220 }); P.b.box.classList.remove("shake"); void P.b.box.offsetWidth; P.b.box.classList.add("shake"); P.b.tint([[m.to, "#e5533b99"]]); setTimeout(() => P?.asking === a && P.b.tint(a.tries > 1 ? [[f.from, "#f6c150b0"]] : []), 520);
-    if (a.tries > 1) { P.b.arrows([{ from: f.from, to: f.to, c: COL.Y, w: .17 }]); caption(f, "Twój ruch", "Zagraj ruch ze strzałki."); } else caption(f, "Spróbuj jeszcze", "Nie ten ruch. Spróbuj jeszcze raz."); }
+    if (a.tries > 1) { P.b.arrows([{ from: f.from, to: f.to, c: COL.Y, w: .17 }]); caption(f, "Twój ruch", "Zagraj ruch ze strzałki."); } else { caption(f, "Spróbuj jeszcze", "Nie ten ruch. Spróbuj jeszcze raz."); coachWhy(P.T[a.i - 1].fen, m.san, f, () => P?.asking === a && a.tries === 1, (chip, t) => caption(f, chip, t)); } }
+  // Trener po złym ruchu: co przeoczyłeś, bez zdradzania odpowiedzi; czyta lektor
+  function coachWhy(fen, san, f, still, show) { if (!Trener.on()) return; show("Trener", "Nie ten ruch. Trener patrzy, co tu przeoczyłeś…"); const lesson = P ? `Lekcja: ${P.c.name}, ${P.L.t}. Komentarz z kursu do tej pozycji: ${f.text}` : Q?.it ? `Trening linii z kursu: ${Q.it.L.t}.` : "";
+    Trener.why(fen, san, f.san, lesson).then(t => { if (!still()) return; show("Trener", t); speak(t); }).catch(() => still() && show("Spróbuj jeszcze", "Nie ten ruch. Spróbuj jeszcze raz.")); }
   async function hint() { const a = P?.asking; if (!a) return; const f = P.T[a.i]; a.tries = Math.max(a.tries, 1); P.b.tint([[f.from, "#f6c150b0"]]); caption(f, "Podpowiedź", `Rusz ${f.piece === "p" ? "pionkiem" : { n: "skoczkiem", b: "gońcem", r: "wieżą", q: "hetmanem", k: "królem" }[f.piece]} z pola ${f.from}.`); }
   async function solved(a, mine) { const i = a.i, f = P.T[i]; P.asking = null; P.solved.add(i); deckAsk(false); P.b.pick(null); if (mine) { Snd.go("good"); burst(f.to, a.tries ? "#f6c150" : "#2fae67"); stamp(a.tries ? "Dobrze" : "Brawo!", "ok"); } show(i, { anim: true, quiet: !mine ? false : true }); if (mine) Snd.go(f.captured ? "take" : "tock"); await nap(700); if (P && P.i === i) run(); }
   function stamp(text, kind) { const s = $("#k-stamp"); if (!s) return; s.textContent = text; s.className = "stamp " + kind; s.hidden = false; s.style.animation = "none"; void s.offsetWidth; s.style.animation = ""; clearTimeout(s.t); s.t = setTimeout(() => { s.hidden = true; }, kind === "boom" ? 2600 : 1200); }
@@ -152,7 +146,7 @@ const Deb = (() => {
   async function qMove(m) { const s = Q.m[Q.j], alt = s.alt?.find(x => x.san === m.san);
     if (m.san === s.san || alt) { Q.chess.move(s.san); if (alt && m.san !== s.san) { qSay("Też dobrze", `W tej linii gramy ${s.san}.`); Q.chess.undo(); Q.chess.move(s.san); } Q.b.paint({ from: s.from, to: s.to }, { ms: 220 }); Snd.go(s.captured ? "take" : "tock"); if (s.nag && s.nag[0] === "!") Q.b.tag(s.to, mark(s.nag), 150); else Q.b.tag(null); Q.j++; return qStep(); }
     Q.err++; Q.tries++; Snd.go("bad"); Q.b.paint(null, { ms: 220 }); const box = Q.b.box; box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
-    if (Q.tries > 1) { Q.b.arrows([{ from: s.from, to: s.to, c: COL.Y, w: .17 }]); qSay("Twój ruch", "Zagraj ruch ze strzałki."); } else { Q.b.tint([[s.from, "#f6c150b0"]]); qSay("Spróbuj jeszcze", "Nie ten ruch. Podświetliłem figurę, którą się tu gra."); } }
+    if (Q.tries > 1) { Q.b.arrows([{ from: s.from, to: s.to, c: COL.Y, w: .17 }]); qSay("Twój ruch", "Zagraj ruch ze strzałki."); } else { Q.b.tint([[s.from, "#f6c150b0"]]); qSay("Spróbuj jeszcze", "Nie ten ruch. Podświetliłem figurę, którą się tu gra."); const it = Q.it, j = Q.j; coachWhy(Q.chess.fen(), m.san, s, () => Q?.it === it && Q.j === j && Q.tries === 1, (c, t) => qSay(c, t + (c === "Trener" ? " Podświetliłem figurę, którą się tu gra." : ""))); } }
   function qHint() { const s = Q?.m?.[Q.j]; if (!s || !Q.it || Q.wait) return; Q.err++; Q.tries = Math.max(Q.tries, 1); Q.b.tint([[s.from, "#f6c150b0"]]); qSay("Podpowiedź", `Rusz ${s.piece === "p" ? "pionkiem" : { n: "skoczkiem", b: "gońcem", r: "wieżą", q: "hetmanem", k: "królem" }[s.piece]} z pola ${s.from}.`); }
   function qShow() { const s = Q?.m?.[Q.j]; if (!s || !Q.it || Q.wait) return; Q.err++; Q.tries = 2; Q.b.arrows([{ from: s.from, to: s.to, c: COL.Y, w: .17 }]); qSay("Twój ruch", "Zagraj ruch ze strzałki."); }
   function qWin() { const it = Q.it, S = srs(), was = S[it.key], box = Q.err ? 0 : Math.min((was?.b ?? -1) + 1, GAP.length - 1); S[it.key] = { b: box, d: dayNo() + (Q.err ? 1 : GAP[box]) }; store.set("kurs-srs", S); Q.it = null;
@@ -164,11 +158,12 @@ const Deb = (() => {
     e.innerHTML = `<h2>${Q.ok === Q.items.length ? "Wszystko bez pomyłki" : "Trening skończony"}</h2><p class="soft">${pl(n, "linia", "linie", "linii")}, bez pomyłki ${Q.ok}. Linie z pomyłką wrócą jutro, pozostałe za kilka dni.</p><div class="btns"><a class="btn gold wide" href="#trening">Wróć do treningu</a></div>`; e.hidden = false; }
 
   function stop() { if (P) { P.play = false; P.run++; } P = null; Q = null; hush(); }
-  const acts = { "k-start"() { $("#k-start")?.remove(); Snd.wake(); if ("speechSynthesis" in window && lektor()) { try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch {} } run(); },
+  const acts = { "k-start"() { $("#k-start")?.remove(); Snd.wake(); Lektor.unlock(); run(); },
+    "k-coach"() { if (!P) return; pause(); const f = P.T[P.i]; Coach.open({ fen: P.asking ? P.T[P.asking.i - 1].fen : f.fen, title: `${P.c.name}, ${P.L.t}`, ctx: `Lekcja: ${P.c.name}, ${P.L.t}. Komentarz z kursu: ${f.text || ""}`, run: () => Trener.ask(P.asking ? P.T[P.asking.i - 1].fen : f.fen, P.asking ? "Daj mi wskazówkę do tej pozycji, nie zdradzając najlepszego ruchu." : "Wyjaśnij tę pozycję: o co w niej chodzi i jaki jest plan dla obu stron?", `Lekcja: ${P.c.name}, ${P.L.t}. Komentarz z kursu: ${f.text || ""}`) }); },
     "k-play"() { if (!P) return; $("#k-start")?.remove(); if (P.asking) { const a = P.asking; a.tries = 2; return solved(a, false); } if (P.play) return pause(); if (P.i >= P.T.length - 1) seek(0); else { $("#k-end").hidden = true; Snd.wake(); run(); } },
     "k-next"() { if (!P) return; if (P.asking) return hint(); $("#k-start")?.remove(); const nx = P.T[P.i + 1]; if (!nx) return; if (nx.ask && !P.solved.has(P.i + 1)) { pause(); return askAt(P.i + 1); } seek(P.i + 1, true); if (P.i >= P.T.length - 1 && !P.play) finish(); },
     "k-prev"() { if (P) seek(P.i - 1); }, "k-first"() { if (P) seek(0); }, "k-again"() { if (P) { P.solved.clear(); $("#k-end").hidden = true; seek(0); run(); } },
-    "k-voice"(t) { const on = !store.get("lektor", true); store.set("lektor", on); t.setAttribute("aria-pressed", on); if (!on) hush(); else if (!("speechSynthesis" in window)) toast("Ta przeglądarka nie ma lektora."); else if (!voice) toast("Nie widzę polskiego głosu. Dodasz go w Ustawieniach: Dostępność, Mowa."); if (P?.play) { pause(); run(); } },
+    "k-voice"(t) { const on = !store.get("lektor", true); store.set("lektor", on); t.setAttribute("aria-pressed", on); if (!on) hush(); else if (Lektor.mode() === "system") toast("Czyta głos telefonu. Lektora ElevenLabs włączysz w Treningu: Lektor i trener."); if (P?.play) { pause(); run(); } },
     "k-speed"(t) { const s = SPEEDS[(SPEEDS.indexOf(speed()) + 1) % SPEEDS.length]; store.set("tempo-lekcji", s); t.textContent = String(s).replace(".", ",") + "×"; if (P?.play) { pause(); run(); } },
     "q-hint": () => qHint(), "q-show": () => qShow(), "q-next"() { if (!Q) return; Q.k++; qLine(); } };
   document.addEventListener("click", e => { const t = e.target.closest("button"); if (t?.id && t.id in acts) { e.stopPropagation(); acts[t.id](t); } }, true);
