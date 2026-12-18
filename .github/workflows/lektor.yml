@@ -1,4 +1,4 @@
-# Lektor lekcji: nagrywa nowe komentarze w ElevenLabs. Klucz jest w sekrecie repozytorium ELEVENLABS_API_KEY.
+# Lektor lekcji: nagrywa nowe komentarze w ElevenLabs (domyślnie głos Kamil). Klucz jest w sekrecie repozytorium ELEVENLABS_API_KEY.
 name: Lektor
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ jobs:
       - run: node narzedzia/lektor.mjs
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVEN_VOICE_ID: ${{ vars.ELEVEN_VOICE_ID }}
+          ELEVEN_VOICE_ID: ${{ vars.ELEVEN_VOICE_ID || 'mr1ubFaLs5xVrh1EqWtc' }}
       - name: Zapisz nagrania
         run: |
           git config user.name "lektor"
