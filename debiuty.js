@@ -3,7 +3,7 @@
 // W miejscach z pytaniem film staje i czeka na Twój ruch. Potem trening linii z powtórkami w rosnących odstępach,
 // a Wasze partie są porównane z kursem: widać, gdzie zeszliście z teorii.
 const Deb = (() => {
-  const keysLine = () => `${{ nagrania: "Lektor ElevenLabs gotowy", elevenlabs: "Lektor ElevenLabs z kluczem w telefonie", system: "Czyta głos telefonu", off: "Lektor wyłączony" }[Lektor.mode()]}. ${Trener.on() ? (Lektor.keys().el ? "Trener Opus mówi głosem lektora." : "Trener Opus włączony, odpowiada tekstem.") : "Trener Opus czeka na klucz."}`;
+  const keysLine = () => `${{ nagrania: "Lektor ElevenLabs gotowy", elevenlabs: "Lektor ElevenLabs z kluczem w telefonie", system: "Czyta głos telefonu", off: "Lektor wyłączony" }[Lektor.mode()]}. ${Trener.on() ? `Trener ${Trener.name()} ${Lektor.keys().el ? "mówi głosem lektora" : "odpowiada tekstem"}.` : "Trener czeka na klucz."}`;
   document.addEventListener("lektor-gotowy", () => { const s = document.querySelector("#keys-open .sm"); if (s) s.textContent = keysLine(); });
   const COL = { G: "#2fae67", R: "#e5533b", B: "#3d8be0", Y: "#f6c150" }, NAG = { "!!": "brill", "!": "great", "?!": "inacc", "?": "mist", "??": "blund" };
   const KIND_NAME = { idea: "Idea", linia: "Linia", gambit: "Gambit", pulapka: "Pułapka" }, GAP = [1, 3, 7, 16, 35, 80], SPEEDS = [1, 1.25, 1.5, .75];
