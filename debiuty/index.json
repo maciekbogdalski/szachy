@@ -1,0 +1,74 @@
+[
+ {
+  "id": "wloska-b",
+  "tytul": "Partia włoska",
+  "pod": "repertuar białych",
+  "side": "w",
+  "dla": "Paola",
+  "kolor": "#3f7d58",
+  "ruchy": 69,
+  "linie": 13,
+  "bledy": 1,
+  "dane": "teoria"
+ },
+ {
+  "id": "e5-c",
+  "tytul": "1.e4 e5",
+  "pod": "repertuar czarnych",
+  "side": "b",
+  "dla": "Maciek",
+  "kolor": "#8a5a2b",
+  "ruchy": 113,
+  "linie": 24,
+  "bledy": 0,
+  "dane": "teoria"
+ },
+ {
+  "id": "sycylijska-b",
+  "tytul": "Sycylijska otwarta",
+  "pod": "repertuar białych",
+  "side": "w",
+  "dla": "Maciek",
+  "kolor": "#2f5f8a",
+  "ruchy": 71,
+  "linie": 15,
+  "bledy": 0,
+  "dane": "teoria"
+ },
+ {
+  "id": "sycylijska-c",
+  "tytul": "Przyspieszony smok",
+  "pod": "repertuar czarnych",
+  "side": "b",
+  "dla": "Paola",
+  "kolor": "#6a3f8a",
+  "ruchy": 63,
+  "linie": 9,
+  "bledy": 0,
+  "dane": "teoria"
+ },
+ {
+  "id": "angielska-b",
+  "tytul": "Partia angielska",
+  "pod": "repertuar białych",
+  "side": "w",
+  "dla": "Paola",
+  "kolor": "#2f7a7a",
+  "ruchy": 49,
+  "linie": 12,
+  "bledy": 0,
+  "dane": "teoria"
+ },
+ {
+  "id": "angielska-c",
+  "tytul": "Przeciw 1.c4",
+  "pod": "repertuar czarnych",
+  "side": "b",
+  "dla": "Maciek",
+  "kolor": "#7a6a2f",
+  "ruchy": 39,
+  "linie": 8,
+  "bledy": 0,
+  "dane": "teoria"
+ }
+]

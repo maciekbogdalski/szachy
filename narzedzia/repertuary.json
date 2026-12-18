@@ -1,0 +1,68 @@
+[
+ {
+  "id": "wloska-b",
+  "tytul": "Partia włoska",
+  "pod": "repertuar białych",
+  "side": "w",
+  "dla": "Paola",
+  "kolor": "#3f7d58",
+  "pgn": "wloska-b.pgn",
+  "intro": "Białe grają 3.Bc4, potem c3 i d3: spokojny układ, w którym d4 przychodzi w dobrym momencie. Kluczowe idee: goniec c4 celuje w f7, pionek c3 przygotowuje d4, a manewr Nbd2-f1-g3 kieruje skoczka na skrzydło królewskie. Przeciw 3...Nf6 gramy 4.d3, przeciw pułapkom wymieniamy figury zamiast łapać przynętę.",
+  "root": "e4 e5 Nf3 Nc6"
+ },
+ {
+  "id": "e5-c",
+  "tytul": "1.e4 e5",
+  "pod": "repertuar czarnych",
+  "side": "b",
+  "dla": "Maciek",
+  "kolor": "#8a5a2b",
+  "pgn": "e5-c.pgn",
+  "intro": "Czarne odpowiadają 1...e5, 2...Nc6 i 3...Nf6: obrona dwóch skoczków przeciw partii włoskiej, obrona berlińska przeciw hiszpańskiej i aktywne kontry przeciw gambitom. Kluczowe idee: kontratak na e4 zamiast biernej obrony, ...d5 w odpowiedzi na wczesne ataki, wymiana silnego gońca c4 manewrem ...Na5.",
+  "root": "e4"
+ },
+ {
+  "id": "sycylijska-b",
+  "tytul": "Sycylijska otwarta",
+  "pod": "repertuar białych",
+  "side": "w",
+  "dla": "Maciek",
+  "kolor": "#2f5f8a",
+  "pgn": "sycylijska-b.pgn",
+  "intro": "Białe grają 2.Nf3 i 3.d4: otwarte centrum, przewaga w rozwoju i często długa roszada z atakiem pionkami. Kluczowe idee: związanie Bg5 przeciw wariantowi klasycznemu, atak angielski (Be3, f3, Qd2, O-O-O) przeciw Najdorfowi i Tajmanowowi, walka o pole d5 przeciw Swiesznikowowi.",
+  "root": "e4 c5"
+ },
+ {
+  "id": "sycylijska-c",
+  "tytul": "Przyspieszony smok",
+  "pod": "repertuar czarnych",
+  "side": "b",
+  "dla": "Paola",
+  "kolor": "#6a3f8a",
+  "pgn": "sycylijska-c.pgn",
+  "intro": "Czarne grają 1...c5, 2...Nc6 i 4...g6: smok bez wcześniejszego ...d6, więc w wielu liniach mogą od razu uderzyć ...d5. Kluczowe idee: goniec g7 na długiej przekątnej, kontra pionkami ...b5-b4 na skrzydle hetmańskim, wymiana ...Nxd4 i walka o pola c4 oraz d4.",
+  "root": "e4"
+ },
+ {
+  "id": "angielska-b",
+  "tytul": "Partia angielska",
+  "pod": "repertuar białych",
+  "side": "w",
+  "dla": "Paola",
+  "kolor": "#2f7a7a",
+  "pgn": "angielska-b.pgn",
+  "intro": "Białe grają 1.c4, Nc3, Nf3 i g3: odwrócona sycylijska z tempem więcej. Kluczowe idee: goniec g2 na długiej przekątnej, kontrola pola d5, gra na skrzydle hetmańskim pionkami a3, b4 i b5.",
+  "root": "c4"
+ },
+ {
+  "id": "angielska-c",
+  "tytul": "Przeciw 1.c4",
+  "pod": "repertuar czarnych",
+  "side": "b",
+  "dla": "Maciek",
+  "kolor": "#7a6a2f",
+  "pgn": "angielska-c.pgn",
+  "intro": "Czarne odpowiadają 1...e5, ...Nf6 i ...Nc6, a przeciw fianchetto grają ...Bb4 i ...e4. Kluczowe idee: związanie skoczka c3, odpychanie skoczka f3 pionkiem e4, nacisk na słabe pionki c3 i e2 po wymianie na c3.",
+  "root": "c4"
+ }
+]

@@ -1,0 +1,46 @@
+# Drzewa repertuaru: odpowiedzi przeciwnika i typowe błędy z bazy Lichess (token w sekrecie LICHESS_TOKEN), oceny Stockfisha.
+# Zapisuje debiuty/*.json. Uruchamia się ręcznie, po zmianie kursów i raz w tygodniu (baza Lichess rośnie).
+name: Drzewa
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["narzedzia/repertuary/**", "narzedzia/repertuary.json", "narzedzia/drzewa.mjs", "opis.js"]
+  schedule:
+    - cron: "17 3 * * 1"
+permissions:
+  contents: write
+  pages: write
+concurrency: drzewa
+jobs:
+  buduj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: sudo apt-get update -q && sudo apt-get install -y -q stockfish
+      - run: git clone --depth 1 https://github.com/lichess-org/chess-openings /tmp/chess-openings
+      - run: npm install --no-save chess.js@0.10.3
+      - uses: actions/cache@v4
+        with:
+          path: narzedzia/.cache-explorer.json
+          key: explorer-${{ github.run_id }}
+          restore-keys: explorer-
+      - run: node narzedzia/drzewa.mjs
+        env:
+          LICHESS_TOKEN: ${{ secrets.LICHESS_TOKEN }}
+          OPENINGS_DIR: /tmp/chess-openings
+          STOCKFISH: /usr/games/stockfish
+      - name: Zapisz drzewa
+        run: |
+          git config user.name "drzewa"
+          git config user.email "drzewa@users.noreply.github.com"
+          git add debiuty
+          if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
+          git commit -m "Drzewa repertuaru"
+          git pull --rebase
+          git push
+          curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/pages/builds || true

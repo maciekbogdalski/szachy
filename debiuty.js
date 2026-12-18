@@ -37,7 +37,7 @@ const Deb = (() => {
     const cover = c => { const n = c.lessons.length, seen = c.lessons.filter(L => d[c.id + ":" + L.n]).length, mine = ours(c).length, min = Math.round(c.lessons.reduce((a, L) => a + lessonMs(L), 0) / 6e4);
       return `<a class="cover" href="#kurs-${c.id}" style="--tone:${c.tone}"><span class="c-board">${board(c.keyFen, { mini: true })}</span><span class="c-txt"><b>${esc(c.name)}</b><span class="sm">${esc(c.sub)}</span><span class="sm soft">${n} lekcji, ${min} min${mine ? `, Wasze partie: ${mine}` : ""}</span><i class="c-bar"><i style="width:${(seen / n) * 100}%"></i></i></span></a>`; };
     const traps = all().flatMap(c => c.lessons.filter(L => L.k === "pulapka").map(L => ({ c, L })));
-    return `<section class="top deb"><h1>Debiuty</h1><p class="soft">Lekcje z lektorem jak na filmie: warianty, gambity i pułapki. Potem trening linii z powtórkami.</p></section>
+    return `<section class="top deb"><h1>Debiuty</h1><p class="soft">Repertuary to pełne drzewa wariantów, w których grasz każdy swój ruch. Lekcje z lektorem opowiadają historię i idee debiutów.</p></section>${Rep.shelfBox()}<h2 class="shelf-h">Lekcje z lektorem</h2>
       ${q.due.length ? `<div class="ask due"><span><b>Do powtórki: ${pl(q.due.length, "linia", "linie", "linii")}</b><span class="sm">Najlepiej dziś, póki pamiętasz.</span></span><a class="btn dark" href="#cwicz-due">Powtórz</a></div>` : ""}
       <div class="shelf" role="list">${all().map(cover).join("")}</div>
       <section class="tight"><button class="keys-card" id="keys-open"><span><b>Lektor i trener</b><span class="sm soft">${keysLine()}</span></span>${icon(I.next)}</button></section>

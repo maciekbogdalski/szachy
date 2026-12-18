@@ -1,0 +1,10 @@
+1. c4 {Partia angielska: walka o d5 z boku.} 1... e5 {Odwrócona sycylijska.}
+(1... c5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7 5. Nf3 {[%plan Symetryczna angielska: O-O, d3, a3 i Rb1 z b4.]})
+(1... Nf6 2. Nc3 d5 3. cxd5 Nxd5 4. g3 {[%plan Białe: Bg2, Nf3 i O-O; nacisk na długiej przekątnej.]})
+2. Nc3 Nf6 (2... Nc6 3. g3 g6 4. Bg2 Bg7 5. d3 d6 6. Rb1 a5 7. a3 f5 8. b4 {[%plan Białe atakują na skrzydle hetmańskim: b5, Nd5 i c5. Czarne grają na skrzydle królewskim: ...Nf6, ...O-O i ...f4.]})
+(2... Bb4 3. Nd5 Be7 4. d4 d6 5. e4 Nf6 6. Nxe7 Qxe7 {[%plan Białe mają dwa gońce i przestrzeń: f3, Be3 i Qd2.]})
+3. Nf3 Nc6 4. g3 {Fianchetto: goniec g2 będzie kontrolował pole d5.}
+4... d5 (4... Bb4 5. Bg2 O-O 6. O-O e4 7. Ng5 Bxc3 8. bxc3 Re8 9. f3 exf3 10. Nxf3 d5 11. cxd5 Qxd5 {[%plan Białe: Nd4, d3 i e4; dwa gońce i otwarte linie. Czarne: ...Bg4 i ...Qh5.]})
+(4... Bc5 5. Bg2 d6 6. O-O O-O 7. d3 h6 8. a3 a5 9. e3 {[%plan Białe: b3, Bb2, d4 w dobrym momencie. Czarne: ...Be6 i ...Qd7.]})
+(4... g6 5. d4 exd4 6. Nxd4 Bg7 7. Nxc6 bxc6 8. Bg2 {[%plan Białe: O-O i nacisk na słabego pionka c6. Czarne: ...O-O, ...Rb8 i ...d5.]})
+5. cxd5 Nxd5 6. Bg2 Nb6 7. O-O Be7 8. a3 O-O 9. b4 Be6 10. Rb1 f6 11. d3 {Odwrócony smok: białe grają sycylijską z tempem więcej. [%plan Białe: b5, Na4-c5 i atak na skrzydle hetmańskim. Czarne: ...Qd7, ...Rfd8 i kontrola pola d4.]}
