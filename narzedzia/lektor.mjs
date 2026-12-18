@@ -9,8 +9,8 @@ const sleep = t => new Promise(f => setTimeout(f, t));
 fs.mkdirSync("lektor", { recursive: true });
 const old = fs.existsSync("lektor/spis.json") ? JSON.parse(fs.readFileSync("lektor/spis.json", "utf8")) : {};
 let voice = process.env.ELEVEN_VOICE_ID || old.voice;
-if (!voice) { const r = await fetch(`${API}/v1/voices`, { headers: { "xi-api-key": KEY } }); if (!r.ok) { console.log("ElevenLabs nie przyjął klucza:", r.status); process.exit(1); }
-  const vs = (await r.json()).voices || [], pl = vs.find(v => v.labels?.language === "pl" || (v.verified_languages || []).some(x => x.language === "pl") || /polish|polsk/i.test(JSON.stringify(v.labels || {})));
+if (!voice) { const r = await fetch(`${API}/v1/voices`, { headers: { "xi-api-key": KEY } }); if (!r.ok) console.log(`Klucz nie ma dostępu do listy głosów (${r.status}), biorę George.`);
+  const vs = r.ok ? (await r.json()).voices || [] : [], pl = vs.find(v => v.labels?.language === "pl" || (v.verified_languages || []).some(x => x.language === "pl") || /polish|polsk/i.test(JSON.stringify(v.labels || {})));
   voice = pl?.voice_id ?? (vs.some(v => v.voice_id === GEORGE) ? GEORGE : vs[0]?.voice_id ?? GEORGE); console.log("Głos:", vs.find(v => v.voice_id === voice)?.name ?? voice); }
 const fresh = voice !== old.voice || MODEL !== old.model, texts = K.kursNagrania(), want = new Set(); let chars = 0, made = 0;
 for (const t of texts) { const h = K.kursHash(t); want.add(h); if (!fresh && fs.existsSync(`lektor/${h}.mp3`)) continue;
