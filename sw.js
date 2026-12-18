@@ -1,5 +1,5 @@
 // Aplikacja otwiera się i nagrywa partie także bez internetu. Pliki strony: najpierw sieć, potem zapas. Silnik i ikona: najpierw zapas.
-const V = "szachy-15", FILES = ["./", "style.css?v=15", "core.js?v=15", "tempo.js?v=15", "board.js?v=15", "data.js?v=15", "analiza.js?v=15", "app.js?v=15", "stats.js?v=15", "train.js?v=15", "kurs.js?v=15", "lektor.js?v=15", "debiuty.js?v=15", "arena.js?v=15", "three.min.js", "arena.webp", "openings.js", "chess.min.js", "archivo.woff2", "archivo-ext.woff2", "apple-touch-icon.png", "sf19.js", "sf19.wasm"];
+const V = "szachy-16", FILES = ["./", "style.css?v=16", "core.js?v=16", "tempo.js?v=16", "board.js?v=16", "data.js?v=16", "analiza.js?v=16", "app.js?v=16", "stats.js?v=16", "train.js?v=16", "kurs.js?v=16", "lektor.js?v=16", "debiuty.js?v=16", "arena.js?v=16", "three.min.js", "arena.webp", "openings.js", "chess.min.js", "archivo.woff2", "archivo-ext.woff2", "apple-touch-icon.png", "sf19.js", "sf19.wasm"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && !k.startsWith("lektor")).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

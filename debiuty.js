@@ -3,7 +3,7 @@
 // W miejscach z pytaniem film staje i czeka na Twój ruch. Potem trening linii z powtórkami w rosnących odstępach,
 // a Wasze partie są porównane z kursem: widać, gdzie zeszliście z teorii.
 const Deb = (() => {
-  const keysLine = () => `${{ nagrania: "Lektor ElevenLabs gotowy", elevenlabs: "Lektor ElevenLabs z kluczem w telefonie", system: "Czyta głos telefonu", off: "Lektor wyłączony" }[Lektor.mode()]}. ${Trener.on() ? "Trener Opus włączony." : "Trener Opus czeka na klucz."}`;
+  const keysLine = () => `${{ nagrania: "Lektor ElevenLabs gotowy", elevenlabs: "Lektor ElevenLabs z kluczem w telefonie", system: "Czyta głos telefonu", off: "Lektor wyłączony" }[Lektor.mode()]}. ${Trener.on() ? (Lektor.keys().el ? "Trener Opus mówi głosem lektora." : "Trener Opus włączony, odpowiada tekstem.") : "Trener Opus czeka na klucz."}`;
   document.addEventListener("lektor-gotowy", () => { const s = document.querySelector("#keys-open .sm"); if (s) s.textContent = keysLine(); });
   const COL = { G: "#2fae67", R: "#e5533b", B: "#3d8be0", Y: "#f6c150" }, NAG = { "!!": "brill", "!": "great", "?!": "inacc", "?": "mist", "??": "blund" };
   const KIND_NAME = { idea: "Idea", linia: "Linia", gambit: "Gambit", pulapka: "Pułapka" }, GAP = [1, 3, 7, 16, 35, 80], SPEEDS = [1, 1.25, 1.5, .75];
@@ -76,7 +76,8 @@ const Deb = (() => {
   function startLesson(id, n) { stop(); const c = kursOf(id), L = c?.lessons[n]; if (!L) return; const box = $("#kboard");
     P = { c, L, T: track(L), i: 0, play: false, run: 0, solved: new Set(), asking: null, flip: null, chess: new Chess() };
     P.b = playable(box, { chess: P.chess, flip: () => !!P?.flip, can: () => !!P?.asking, on: m => answer(m), label: "Szachownica lekcji" }); P.fx = document.createElement("div"); P.fx.className = "lx"; box.append(P.fx);
-    show(0, { now: true }); paintPlay(); caption({ text: "" }, ""); }
+    show(0, { now: true }); paintPlay(); caption({ text: "" }, ""); Trener.boot();
+    setTimeout(() => P?.L === L && Lektor.warm(P.T.flatMap(f => [f.ask ? kursPytanie(f) : kursMowa(f).text, ...(f.alt || []).map(a => "Też dobrze. " + kursGlos(a.text))]).filter(Boolean)), 600); }
   const whoOf = f => P.L.lines[f.li].who;
   function show(i, o = {}) { const f = P.T[i], prev = P.T[i - 1], b = P.b; P.i = i; const fl = whoOf(f) === "b"; if (P.flip !== fl) { P.flip = fl; b.flip(fl); }
     const fwd = o.anim && f.san && prev && i === P.shown + 1, ms = b.set(f.fen, o.now ? { now: true } : fwd ? { mv: { from: f.from, to: f.to }, ms: 330 } : { ms: 240 }); P.shown = i;
@@ -95,7 +96,7 @@ const Deb = (() => {
   function paintTl() { const tl = $("#k-tl"); if (!tl || !P) return; [...tl.children].forEach((e, k) => e.classList.toggle("on", k <= P.i)); }
   function paintPlay() { const b = $("#k-play"); if (!b) return; b.innerHTML = icon(P?.play ? I.pause : I.play); b.setAttribute("aria-label", P?.play ? "Pauza" : "Odtwarzaj"); $("#k-prev").disabled = !P || P.i === 0; $("#k-next").disabled = !P || P.i >= P.T.length - 1; $("#k-first").disabled = !P || P.i === 0; }
   async function dwell(f, me) { const sp = speed(), m = kursMowa(f); for (let k = 1; k <= 2; k++) { const nx = P.T[P.i + k]; if (nx) Lektor.prefetch(nx.ask ? kursPytanie(nx) : kursMowa(nx).text, sp); }
-    if (lektor() && m.text) { await nap(260 / sp); if (me !== P?.run) return; await speak(m.text, m.lead); await nap(380 / sp); return; }
+    if (lektor() && m.text) { await nap(260 / sp); if (me !== P?.run) return; if (await speak(m.text, m.lead)) { await nap(380 / sp); return; } if (me !== P?.run) return; }
     await nap(frameMs(f) / sp); }
   async function run() { if (!P) return; const me = ++P.run; P.play = true; paintPlay(); $("#k-text") && ($("#k-text").className = lektor() ? "talk" : "read");
     while (P && P.play && me === P.run) { await dwell(P.T[P.i], me); if (!P || me !== P.run || !P.play) return; if (P.i >= P.T.length - 1) return finish();
@@ -105,7 +106,7 @@ const Deb = (() => {
 
   // Pytanie: pozycja sprzed ruchu, uczeń sam gra. Druga pomyłka pokazuje strzałkę.
   function askAt(i) { const f = P.T[i]; pause(); show(i - 1); P.asking = { i, tries: 0 }; P.chess.load(P.T[i - 1].fen); P.b.tint([]); const side = f.color === "w" ? "białych" : "czarnych";
-    caption(f, "Twój ruch", f.ask === true ? `Ruch ${side}. Znajdź go sam.` : f.ask); $("#k-deck").classList.add("asking"); deckAsk(true); Snd.go("hint"); speak(kursPytanie(f)); }
+    caption(f, "Twój ruch", f.ask === true ? `Ruch ${side}. Znajdź go sam.` : f.ask); $("#k-deck").classList.add("asking"); deckAsk(true); Snd.go("hint"); speak(kursPytanie(f)); Trener.warm(P.T[i - 1].fen); }
   function deckAsk(on) { const d = $("#k-deck"); if (!d) return; d.classList.toggle("asking", on); $("#k-play").innerHTML = on ? "<span>Pokaż</span>" : icon(P?.play ? I.pause : I.play); $("#k-next").innerHTML = on ? "<span>Podpowiedź</span>" : icon(I.next); $("#k-next").disabled = false; }
   function cancelAsk() { if (!P?.asking) return; P.asking = null; deckAsk(false); }
   async function answer(m) { const a = P?.asking; if (!a) return; const f = P.T[a.i], alt = f.alt?.find(x => x.san === m.san || x.san === m.san.replace(/[+#]/g, ""));
@@ -114,8 +115,9 @@ const Deb = (() => {
     a.tries++; Snd.go("bad"); P.b.set(P.T[a.i - 1].fen, { ms: 220 }); P.b.box.classList.remove("shake"); void P.b.box.offsetWidth; P.b.box.classList.add("shake"); P.b.tint([[m.to, "#e5533b99"]]); setTimeout(() => P?.asking === a && P.b.tint(a.tries > 1 ? [[f.from, "#f6c150b0"]] : []), 520);
     if (a.tries > 1) { P.b.arrows([{ from: f.from, to: f.to, c: COL.Y, w: .17 }]); caption(f, "Twój ruch", "Zagraj ruch ze strzałki."); } else { caption(f, "Spróbuj jeszcze", "Nie ten ruch. Spróbuj jeszcze raz."); coachWhy(P.T[a.i - 1].fen, m.san, f, () => P?.asking === a && a.tries === 1, (chip, t) => caption(f, chip, t)); } }
   // Trener po złym ruchu: co przeoczyłeś, bez zdradzania odpowiedzi; czyta lektor
-  function coachWhy(fen, san, f, still, show) { if (!Trener.on()) return; show("Trener", "Nie ten ruch. Trener patrzy, co tu przeoczyłeś…"); const lesson = P ? `Lekcja: ${P.c.name}, ${P.L.t}. Komentarz z kursu do tej pozycji: ${f.text}` : Q?.it ? `Trening linii z kursu: ${Q.it.L.t}.` : "";
-    Trener.why(fen, san, f.san, lesson).then(t => { if (!still()) return; show("Trener", t); speak(t); }).catch(() => still() && show("Spróbuj jeszcze", "Nie ten ruch. Spróbuj jeszcze raz.")); }
+  // Trener po złym ruchu: co przeoczyłeś, bez zdradzania odpowiedzi. Tekst rośnie na ekranie, lektor czyta pełne zdania.
+  function coachWhy(fen, san, f, still, show) { if (!Trener.on()) return; Lektor.unlock(); show("Trener", "Nie ten ruch. Trener patrzy, co tu przeoczyłeś…"); const lesson = P ? `Lekcja: ${P.c.name}, ${P.L.t}. Komentarz z kursu do tej pozycji: ${f.text}` : Q?.it ? `Trening linii z kursu: ${Q.it.L.t}.` : "";
+    let tk = null, read = null; Trener.why(fen, san, f.san, lesson, (t, fin) => { if (!still()) { tk?.stop(); return; } show("Trener", t); if (!tk) { tk = Lektor.talk({ speed: speed() }); read = Lektor.feed(tk); } read(t, fin); }).catch(() => { tk?.end(); still() && show("Spróbuj jeszcze", "Nie ten ruch. Spróbuj jeszcze raz."); }); }
   async function hint() { const a = P?.asking; if (!a) return; const f = P.T[a.i]; a.tries = Math.max(a.tries, 1); P.b.tint([[f.from, "#f6c150b0"]]); caption(f, "Podpowiedź", `Rusz ${f.piece === "p" ? "pionkiem" : { n: "skoczkiem", b: "gońcem", r: "wieżą", q: "hetmanem", k: "królem" }[f.piece]} z pola ${f.from}.`); }
   async function solved(a, mine) { const i = a.i, f = P.T[i]; P.asking = null; P.solved.add(i); deckAsk(false); P.b.pick(null); if (mine) { Snd.go("good"); burst(f.to, a.tries ? "#f6c150" : "#2fae67"); stamp(a.tries ? "Dobrze" : "Brawo!", "ok"); } show(i, { anim: true, quiet: !mine ? false : true }); if (mine) Snd.go(f.captured ? "take" : "tock"); await nap(700); if (P && P.i === i) run(); }
   function stamp(text, kind) { const s = $("#k-stamp"); if (!s) return; s.textContent = text; s.className = "stamp " + kind; s.hidden = false; s.style.animation = "none"; void s.offsetWidth; s.style.animation = ""; clearTimeout(s.t); s.t = setTimeout(() => { s.hidden = true; }, kind === "boom" ? 2600 : 1200); }
@@ -137,13 +139,13 @@ const Deb = (() => {
   function startDrill(arg) { stop(); const [id, side, n] = arg.split("-"); let items;
     if (id === "due") { const q = dueOf(allItems()); items = q.due.length ? q.due : []; } else { const c = kursOf(id); if (!c) return; const one = n != null && n !== "", it = itemsOf(c, side === "b" ? "b" : "w", one ? +n : null), q = dueOf(it); items = one || n === "" ? it : [...q.due, ...q.fresh.slice(0, Math.max(3, 6 - q.due.length))]; }
     Q = { items, k: 0, again: [], ok: 0, chess: new Chess(), flip: false, wait: false }; Q.b = playable($("#qboard"), { chess: Q.chess, flip: () => !!Q?.flip, can: () => !!Q && !Q.wait && !!Q.it, on: m => qMove(m), label: "Szachownica treningu" }); Q.fx = document.createElement("div"); Q.fx.className = "lx"; Q.b.box.append(Q.fx);
-    if (!items.length) return qEmpty(id, side); qLine(); }
+    if (!items.length) return qEmpty(id, side); Trener.boot(); qLine(); }
   function qEmpty(id, side) { const c = kursOf(id), q = c ? dueOf(itemsOf(c, side === "b" ? "b" : "w")) : dueOf(allItems()), e = $("#q-end"); $("#q-deck").hidden = true; $("#q-cap").hidden = true;
     e.innerHTML = `<h2>Na dziś wszystko</h2><p class="soft">${q.next < 1e9 ? `Następna powtórka ${q.next - dayNo() <= 1 ? "jutro" : "za " + pl(q.next - dayNo(), "dzień", "dni", "dni")}.` : "Najpierw obejrzyj lekcje."} Powtórki w odstępach utrwalają linie najlepiej.</p><div class="btns">${c ? `<a class="btn gold wide" href="#cwicz-${c.id}-${side}-">Przećwicz wszystkie linie mimo to</a>` : ""}<a class="btn line wide" href="${c ? "#kurs-" + c.id : "#trening"}">Wróć</a></div>`; e.hidden = false; }
   function qLine() { const it = Q.items[Q.k]; if (!it) return qDone(); Q.it = it; Q.m = it.x.steps.filter(s => s.san); Q.j = 0; Q.err = 0; Q.tries = 0; Q.flip = it.side === "b"; Q.chess.reset(); Q.b.paint(null, { now: true }); Q.b.arrows([]); Q.b.tag(null); Q.fx.innerHTML = "";
     $("#q-sub").textContent = it.L.t; $("#q-count").textContent = `${Q.k + 1}/${Q.items.length}`; $("#q-dots").innerHTML = Q.items.map((_, k) => `<i class="${k < Q.k ? "ok" : k === Q.k ? "on" : ""}"></i>`).join(""); $("#q-end").hidden = true; $("#q-deck").hidden = false; $("#q-cap").hidden = false; qStep(true); }
   async function qStep(first) { const it = Q.it, s = Q.m[Q.j]; if (!s) return qWin(); if (s.color !== it.side) { Q.wait = true; qSay("", "Gra przeciwnik."); await nap(first ? 380 : 420); if (!Q || Q.it !== it) return; Q.chess.move(s.san); Q.b.paint({ from: s.from, to: s.to }, { ms: 300 }); Snd.go(s.captured ? "take" : "tock"); Q.j++; Q.wait = false; return qStep(); }
-    Q.tries = 0; qSay("Twój ruch", s.ply <= 2 ? `Grasz ${it.side === "w" ? "białymi" : "czarnymi"}. Zagraj ruch z kursu.` : "Twój ruch. Co gra się tu według kursu?"); }
+    Q.tries = 0; Trener.warm(Q.chess.fen()); qSay("Twój ruch", s.ply <= 2 ? `Grasz ${it.side === "w" ? "białymi" : "czarnymi"}. Zagraj ruch z kursu.` : "Twój ruch. Co gra się tu według kursu?"); }
   function qSay(chip, text) { const c = $("#q-chip"), t = $("#q-text"); if (!t) return; c.textContent = chip; c.className = "chip" + (chip === "Twój ruch" ? " ask" : "") + (chip ? "" : " none"); t.textContent = text; }
   async function qMove(m) { const s = Q.m[Q.j], alt = s.alt?.find(x => x.san === m.san);
     if (m.san === s.san || alt) { Q.chess.move(s.san); if (alt && m.san !== s.san) { qSay("Też dobrze", `W tej linii gramy ${s.san}.`); Q.chess.undo(); Q.chess.move(s.san); } Q.b.paint({ from: s.from, to: s.to }, { ms: 220 }); Snd.go(s.captured ? "take" : "tock"); if (s.nag && s.nag[0] === "!") Q.b.tag(s.to, mark(s.nag), 150); else Q.b.tag(null); Q.j++; return qStep(); }

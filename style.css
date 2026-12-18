@@ -186,3 +186,7 @@ textarea.field{display:block;width:100%;margin-top:12px;padding:14px 16px;border
 .voices{display:grid;gap:6px;max-height:300px;overflow-y:auto}.voice{display:grid;gap:1px;padding:10px 14px;border-radius:16px;background:var(--lift);text-align:left}.voice[aria-pressed=true]{background:var(--ink);color:var(--ground)}.voice[aria-pressed=true] .soft{color:inherit;opacity:.75}
 .coach{min-height:90px;margin-top:14px;padding:16px;background:var(--lift);font-size:18px;line-height:1.45}.coach .busy{display:inline-block;margin-right:8px}
 #coach-move{width:40px;height:40px;display:grid;place-content:center}#coach-move svg{width:22px;height:22px}#note{grid-template-columns:38px 1fr auto auto auto}
+/* Trener pisze na żywo */
+.coach .caret{display:inline-block;width:.45em;height:1em;margin-left:.15em;background:currentColor;opacity:.45;vertical-align:-.15em;animation:kcaret 1s steps(2) infinite}
+@keyframes kcaret{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.coach .caret{animation:none}}
