@@ -3,6 +3,8 @@
 // W miejscach z pytaniem film staje i czeka na Twój ruch. Potem trening linii z powtórkami w rosnących odstępach,
 // a Wasze partie są porównane z kursem: widać, gdzie zeszliście z teorii.
 const Deb = (() => {
+  const keysLine = () => `${{ nagrania: "Lektor ElevenLabs gotowy", elevenlabs: "Lektor ElevenLabs z kluczem w telefonie", system: "Czyta głos telefonu", off: "Lektor wyłączony" }[Lektor.mode()]}. ${Trener.on() ? "Trener Opus włączony." : "Trener Opus czeka na klucz."}`;
+  document.addEventListener("lektor-gotowy", () => { const s = document.querySelector("#keys-open .sm"); if (s) s.textContent = keysLine(); });
   const COL = { G: "#2fae67", R: "#e5533b", B: "#3d8be0", Y: "#f6c150" }, NAG = { "!!": "brill", "!": "great", "?!": "inacc", "?": "mist", "??": "blund" };
   const KIND_NAME = { idea: "Idea", linia: "Linia", gambit: "Gambit", pulapka: "Pułapka" }, GAP = [1, 3, 7, 16, 35, 80], SPEEDS = [1, 1.25, 1.5, .75];
   const START_FEN = KURS_START, cache = {}, dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
@@ -38,7 +40,7 @@ const Deb = (() => {
     return `<section class="top deb"><h1>Debiuty</h1><p class="soft">Lekcje z lektorem jak na filmie: warianty, gambity i pułapki. Potem trening linii z powtórkami.</p></section>
       ${q.due.length ? `<div class="ask due"><span><b>Do powtórki: ${pl(q.due.length, "linia", "linie", "linii")}</b><span class="sm">Najlepiej dziś, póki pamiętasz.</span></span><a class="btn dark" href="#cwicz-due">Powtórz</a></div>` : ""}
       <div class="shelf" role="list">${all().map(cover).join("")}</div>
-      <section class="tight"><button class="keys-card" id="keys-open"><span><b>Lektor i trener</b><span class="sm soft">${{ nagrania: "Lektor ElevenLabs gotowy", elevenlabs: "Lektor ElevenLabs z kluczem w telefonie", system: "Czyta głos telefonu", off: "Lektor wyłączony" }[Lektor.mode()]}. ${Trener.on() ? "Trener Opus włączony." : "Trener Opus czeka na klucz."}</span></span>${icon(I.next)}</button></section>
+      <section class="tight"><button class="keys-card" id="keys-open"><span><b>Lektor i trener</b><span class="sm soft">${keysLine()}</span></span>${icon(I.next)}</button></section>
       <section><h2>Pułapki</h2><p class="sm soft">Każda z odpowiedzią, jak się w nią nie dać złapać.</p><div class="traps">${traps.map(({ c, L }) => `<a href="#lekcja-${c.id}-${L.n}" style="--tone:${c.tone}"><span>${esc(L.t)}</span><span class="sm soft">${esc(c.name)}</span></a>`).join("")}</div></section>`; }
 
   // EKRAN: kurs

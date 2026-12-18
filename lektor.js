@@ -9,7 +9,7 @@ const Lektor = (() => {
   let spis = null, au = null, cur = null, sysVoice = null, broken = false;
   const SILENT = (() => { const n = 1600, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0))); w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true); return URL.createObjectURL(new Blob([b], { type: "audio/wav" })); })();
   const loadSpis = async () => { try { const r = await fetch("lektor/spis.json", { cache: "no-cache" }); spis = r.ok ? await r.json() : { files: [] }; spis.set = new Set(spis.files || []); } catch { spis = { set: new Set() }; } };
-  loadSpis();
+  loadSpis().then(() => document.dispatchEvent(new Event("lektor-gotowy")));
   const pickSys = () => { try { const v = speechSynthesis.getVoices().filter(v => /^pl/i.test(v.lang)); sysVoice = v.find(v => /premium|enhanced|ulepsz/i.test(v.name)) ?? v.find(v => /zosia|ewa|paulina/i.test(v.name)) ?? v[0] ?? null; } catch {} };
   if ("speechSynthesis" in window) { pickSys(); speechSynthesis.addEventListener?.("voiceschanged", pickSys); }
   const voice = () => store.get("glos-el", null), on = () => store.get("lektor", true);
