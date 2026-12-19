@@ -248,3 +248,5 @@ textarea.field{display:block;width:100%;margin-top:12px;padding:14px 16px;border
 .ktrain .deck .wide,.ztrain .deck .wide{flex:1}
 .ztrain .kend .btns,.ktrain .kend .btns{margin-top:8px}
 .lib h2:not(:first-child){margin-top:26px}
+.liacc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.liacc label{display:block;min-width:0}.liacc input{margin-top:4px}.liacc .btn{grid-column:1/-1;margin-top:4px}
+.liacc input{border:1px solid var(--rule)}
