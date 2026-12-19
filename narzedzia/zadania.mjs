@@ -29,7 +29,7 @@ for (const f of "abcde") for (const line of fs.readFileSync(`${ODIR}/${f}.tsv`, 
   const fam = name.split(":")[0], vari = name.split(",")[0]; vote(norm(vari), k.id); vote(norm(fam), k.id); }
 const courseOf = {}; for (const [key, v] of Object.entries(votes)) courseOf[key] = Object.entries(v).sort((a, b) => b[1] - a[1])[0][0];
 // Lichess i zbiór chess-openings zmieniały nazwy rodzin; stare tagi kierujemy na nowe nazwy.
-const ALIAS = [["russiangame", "petrovsdefense"], ["petrovsdefense", "russiangame"], ["spanishgame", "ruylopez"]];
+const ALIAS = [["russiangame", "petrovsdefense"], ["petrovsdefense", "russiangame"], ["spanishgame", "ruylopez"], ["giuocopiano", "italiangamegiuocopiano"], ["englundgambitcomplex", "englundgambit"]];
 const courseFor = tags => { const t = tags.split(" ").filter(Boolean).sort((a, b) => b.length - a.length); for (const x of t) { const k = norm(x); for (const key of [k, ...ALIAS.filter(([a]) => k.startsWith(a)).map(([a, b]) => b + k.slice(a.length))]) if (courseOf[key]) return courseOf[key]; } return null; };
 
 // ---------- wybór: w każdym koszyku rankingu kilka zadań o najniższym priorytecie ----------

@@ -232,3 +232,19 @@ textarea.field{display:block;width:100%;margin-top:12px;padding:14px 16px;border
 .hubdue{margin:16px 20px 0;border-radius:18px}
 .man.held svg{transform:none;filter:none}
 .coach .live{white-space:pre-wrap}
+/* Nauka: lekcje końcówek i struktur, zadania taktyczne */
+.kfig{max-width:min(100%,420px);margin:4px auto 0;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--rule)}
+.kfig svg{display:block;width:100%;height:auto}
+.ktext{margin-top:16px}
+.ktext p{margin:0 0 12px;line-height:1.55;text-wrap:pretty}
+.kplan{display:grid;gap:8px;margin:8px 0 16px;padding:0}
+.kplan li{position:relative;list-style:none;padding-left:22px;line-height:1.45}
+.kplan li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--tone,var(--felt))}
+.ktrain h2,.top+.tight h2{margin:18px 0 4px;font-size:20px}
+.kstat{min-height:26px;padding:8px 16px 0;font-size:14px;font-weight:650;color:var(--soft)}
+.kstat .kw{color:light-dark(#1e7b46,#5fcf8e)}
+.kstat .kl{color:light-dark(#b23a2a,#ff8a76)}
+.kstat .kd{color:var(--soft)}
+.ktrain .deck .wide,.ztrain .deck .wide{flex:1}
+.ztrain .kend .btns,.ktrain .kend .btns{margin-top:8px}
+.lib h2:not(:first-child){margin-top:26px}
