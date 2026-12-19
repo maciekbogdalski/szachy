@@ -142,7 +142,7 @@ const Hub = (() => {
   // ---------- KOŃCÓWKI i STRUKTURY: lekcje ----------
   // cel: mat (doprowadź do mata), wygraj (zdobądź hetmana albo zbij wszystko), remis (utrzymaj remis przez `ruchy` ruchów), graj (zagraj `ruchy` dobrych ruchów przeciw Stockfishowi).
   const KON = [
-    { id: "kq", roz: "Maty podstawowe", tytul: "Mat hetmanem", fen: "8/8/8/3k4/8/8/8/4K2Q w - - 0 1", cel: "mat",
+    { id: "kq", roz: "Maty podstawowe", tytul: "Mat hetmanem", fen: "8/8/8/3k4/8/8/8/Q3K3 w - - 0 1", cel: "mat",
       tekst: ["Sam hetman nie zamatuje: potrzebny jest Twój król. Plan ma dwa kroki. Najpierw zamykasz króla przeciwnika w coraz mniejszym prostokącie, potem podprowadzasz swojego króla i dajesz mata na krawędzi.", "Najprostsza metoda: stawiaj hetmana w odległości ruchu skoczka od króla przeciwnika i idź za nim tym samym krokiem. Gdy utknie na krawędzi, przestań ruszać hetmanem i podejdź królem.", "Uważaj na pata. Gdy król przeciwnika stoi przy krawędzi, po każdym ruchu sprawdź, czy ma jeszcze jakieś pole. Pat to remis."] },
     { id: "kr", roz: "Maty podstawowe", tytul: "Mat wieżą", fen: "8/8/8/3k4/8/8/8/4K2R w - - 0 1", cel: "mat",
       tekst: ["Wieża dzieli planszę: odcina króla przeciwnika od części szachownicy, a Twój król go spycha.", "Metoda: gdy królowie stoją naprzeciw siebie z jednym polem przerwy, daj szach wieżą z boku. Król przeciwnika musi się cofnąć o linię. Gdy nie stoją naprzeciw, zrób ruch czekający wieżą wzdłuż tej samej linii, z dala od króla przeciwnika.", "Na krawędzi ta sama sztuczka daje mata: królowie naprzeciw siebie i szach wieżą wzdłuż krawędzi."] },
@@ -224,7 +224,7 @@ const Hub = (() => {
   // Wynik z punktu widzenia strony na ruchu: v 1 wygrana, 0 remis, -1 przegrana; cp ocena silnika; best najlepszy ruch uci.
   async function judge(fen, deep) { const c = new Chess(fen); if (c.in_checkmate()) return { v: -1, mate: true }; if (c.in_draw() || c.in_stalemate()) return { v: 0, over: true };
     if (count(fen) <= 7 && !deep) { const j = await tbase(fen), v = cat(j?.category); if (j && v != null) return { v, best: j.moves?.[0]?.uci, tb: true }; }
-    if (engine.dead) return { v: null }; const r = await engine.ask(fen, deep ? 16 : 18, true, 1, deep ? 900 : 1100), s = (r.cp ?? 0) * (sideOf(fen) === "w" ? 1 : -1);
+    if (engine.dead) return { v: null }; const r = await Promise.race([engine.ask(fen, deep ? 16 : 18, true, 1, deep ? 900 : 1100), nap(12000).then(() => null)]); if (!r) return { v: null }; const s = (r.cp ?? 0) * (sideOf(fen) === "w" ? 1 : -1);
     return { v: r.m ? Math.sign(s) : s > 280 ? 1 : s < -280 ? -1 : 0, cp: r.m ? Math.sign(s) * 10000 : s, best: r.best }; }
   const pawnsCp = cp => Math.abs(cp) >= 10000 ? (cp > 0 ? "mat" : "mat dla przeciwnika") : `${cp > 0 ? "+" : ""}${(cp / 100).toFixed(1).replace(".", ",")}`;
 
