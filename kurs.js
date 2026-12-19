@@ -283,7 +283,24 @@ const kursLinie = l => (l.lines || [{ who: l.who, pgn: l.pgn }]).map(x => ({ who
 // MOWA. Ten sam tekst czyta telefon i nagrywa ElevenLabs (GitHub Actions), więc liczę go w jednym miejscu.
 const KURS_START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const kursRuch = san => { let r; if (san.startsWith("O-O-O")) r = "długa roszada"; else if (san.startsWith("O-O")) r = "krótka roszada"; else { const m = san.match(/^([NBRQK])?[a-h]?[1-8]?(x)?([a-h][1-8])(?:=([NBRQ]))?/); if (!m) return san; r = `${m[1] ? PIECE_PL[m[1]] : "pionek"}${m[2] ? " bije" : ""} ${m[3]}${m[4] ? ", promocja na " + { N: "skoczka", B: "gońca", R: "wieżę", Q: "hetmana" }[m[4]] : ""}`; } return r + (san.includes("#") ? ", mat" : san.includes("+") ? ", szach" : ""); };
-const kursGlos = t => (t || "").replace(/(\d+)\.(?:\.\.|…)?\s?(O-O(?:-O)?|[NBRQK]?[a-h]?[1-8]?x?[a-h][1-8](?:=[NBRQ])?[+#]?)[!?]*/g, (_, n, s) => kursRuch(s));
+// Lata po polsku: liczebniki porządkowe w przypadku, którego wymaga zdanie („w 1858 roku” → „w tysiąc osiemset pięćdziesiątym ósmym roku”).
+const ROK = { u: ["", "pierwszy", "drugi", "trzeci", "czwarty", "piąty", "szósty", "siódmy", "ósmy", "dziewiąty"], n: ["dziesiąty", "jedenasty", "dwunasty", "trzynasty", "czternasty", "piętnasty", "szesnasty", "siedemnasty", "osiemnasty", "dziewiętnasty"], d: ["", "", "dwudziesty", "trzydziesty", "czterdziesty", "pięćdziesiąty", "sześćdziesiąty", "siedemdziesiąty", "osiemdziesiąty", "dziewięćdziesiąty"], s: ["", "sto", "dwieście", "trzysta", "czterysta", "pięćset", "sześćset", "siedemset", "osiemset", "dziewięćset"], so: ["", "setny", "dwusetny", "trzechsetny", "czterechsetny", "pięćsetny", "sześćsetny", "siedemsetny", "osiemsetny", "dziewięćsetny"] };
+const kursRok = (y, c = "m") => { y = +y; const th = Math.floor(y / 1000), h = Math.floor(y / 100) % 10, r = y % 100; let pre = th === 1 ? "tysiąc" : th === 2 ? "dwa tysiące" : "", ord;
+  if (!h && !r) { ord = th === 2 ? "dwutysięczny" : "tysięczny"; pre = ""; } else if (!r) ord = ROK.so[h]; else { if (h) pre += " " + ROK.s[h]; ord = r < 10 ? ROK.u[r] : r < 20 ? ROK.n[r - 10] : ROK.d[Math.floor(r / 10)] + (r % 10 ? " " + ROK.u[r % 10] : ""); }
+  const odm = c === "m" ? ord : ord.split(" ").map(x => /y$/.test(x) ? x.slice(0, -1) + (c === "d" ? "ego" : "ym") : /i$/.test(x) ? x + (c === "d" ? "ego" : "m") : x).join(" "); return (pre ? pre.trim() + " " : "") + odm; };
+const kursLata = t => t.replace(/\b([Ww]e?|[Pp]o)\s+(1[0-9]{3}|20[0-9]{2})\s*(?:r\.|roku)(?=\W|$)/g, (_, p, y) => `${p} ${kursRok(y, "l")} roku`)
+  .replace(/\b([Zz]|[Oo]d|[Dd]o|[Ss]przed|[Oo]koło|[Kk]oło)\s+(1[0-9]{3}|20[0-9]{2})\s*(?:r\.|roku)(?=\W|$)/g, (_, p, y) => `${p} ${kursRok(y, "d")} roku`)
+  .replace(/\b(1[0-9]{3}|20[0-9]{2})\s*(?:r\.|roku)(?=\W|$)/g, (_, y) => `${kursRok(y, "d")} roku`)
+  .replace(/\b([Ww]) roku (1[0-9]{3}|20[0-9]{2})\b/g, (_, p, y) => `${p} roku ${kursRok(y, "l")}`)
+  .replace(/\b([Ww]e?) (1[5-9][0-9]{2}|20[0-9]{2})\b/g, (_, p, y) => `${p} ${kursRok(y, "l")} roku`)
+  .replace(/([,(]\s*)(1[5-9][0-9]{2}|20[0-9]{2})(?=\s*[)\]])/g, (_, p, y) => `${p}rok ${kursRok(y)}`)
+  .replace(/\b([Rr]ok) (1[0-9]{3}|20[0-9]{2})\b/g, (_, p, y) => `${p} ${kursRok(y)}`);
+// Zapis szachowy do czytania: ruchy z numerem i bez („Bxf7+”, „…Qh4”, „exd5”, „O-O”) jako słowa. Same pola („atak na f7”) zostają.
+const SAN_RE = "O-O(?:-O)?|[KQRBN][a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?|[a-h][1-8](?:=[QRBN])?[+#]";
+const kursGlos = t => kursLata(t || "").replace(/(\d+)\.(?:\.\.|…)?\s?(O-O(?:-O)?|[NBRQK]?[a-h]?[1-8]?x?[a-h][1-8](?:=[NBRQ])?[+#]?)[!?]*/g, (_, n, s) => kursRuch(s))
+  .replace(new RegExp(`(?:\\.\\.\\.|…)\\s?(${SAN_RE}|[a-h][1-8])[!?]*`, "g"), (_, s) => kursRuch(s))
+  .replace(new RegExp(`(^|[\\s(„"'/])(${SAN_RE})[!?]*(?=$|[\\s,.;:)!?”"'/])`, "g"), (_, p, s) => p + kursRuch(s))
+  .replace(/([a-h][1-8]|roszada)((?:, (?:szach|mat))?) (?=(?:pionek|skoczek|goniec|wieża|hetman|król|krótka|długa)\b)/g, "$1$2, ");
 // Film lekcji: kolejne linie sklejone w jedną taśmę. Druga linia zaczyna się od cofnięcia do miejsca, w którym się rozchodzą.
 function kursTasma(L) { if (L.track) return L.track; const out = []; let prev = null;
   L.lines.forEach((x, li) => { let from = 0; const sans = x.steps.filter(s => s.san);

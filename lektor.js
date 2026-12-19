@@ -56,12 +56,15 @@ const Lektor = (() => {
   async function voices() { const k = keys().el; if (!k) return []; const r = await fetch(`${EL}/v1/voices`, { headers: { "xi-api-key": k } }); if (!r.ok) throw new Error(r.status === 401 ? "Klucz ElevenLabs nie działa." : "ElevenLabs nie odpowiada."); const j = await r.json(); return (j.voices || []).map(v => ({ id: v.voice_id, name: v.name, pl: v.labels?.language === "pl" || /polish|polsk/i.test(JSON.stringify(v.labels || {}) + (v.description || "")) || (v.verified_languages || []).some(x => x.language === "pl"), cat: v.category, tag: [v.labels?.gender, v.labels?.accent, v.labels?.use_case ?? v.labels?.description].filter(Boolean).join(", ") })).sort((a, b) => b.pl - a.pl || (a.id === GEORGE ? -1 : b.id === GEORGE ? 1 : 0) || a.name.localeCompare(b.name)); }
   return { say, talk, feed, warm, stop, unlock, prefetch, voices, mode, voiceId, reload: loadSpis, on, GEORGE, keys, reset: () => { broken = false; prepared.clear(); } }; })();
 
+// Tekst rośnie równo, litera po literze (szybciej, gdy zaległość rośnie), zamiast skokami po kawałkach ze strumienia.
+function smoother(apply) { let want = "", shown = 0, fin = false, raf = 0, last = 0; const tick = now => { raf = 0; const dt = last ? Math.min(80, now - last) : 16; last = now; const rate = Math.max(55, (want.length - shown) * 3.2); shown = Math.min(want.length, shown + Math.max(1, Math.round(rate * dt / 1000))); apply(want.slice(0, shown), fin && shown === want.length); if (shown < want.length) raf = requestAnimationFrame(tick); else last = 0; };
+  return (t, f) => { if (!t.startsWith(want.slice(0, Math.min(shown, t.length)))) shown = 0; want = t; fin = f; if (!raf) raf = requestAnimationFrame(tick); }; }
 const Trener = (() => {
   const key = () => store.get("klucze", {}).an, memo = store.get("trener-pamiec", {});
   // Szybki: Sonnet 5.5 bez myślenia przed odpowiedzią przy błędach w lekcji, z krótkim myśleniem w analizie. Dokładny: Opus 5.5 (myśli zawsze, wolniejszy).
   const MODELS = { szybki: { id: "claude-sonnet-5-5", name: "Sonnet 5.5" }, dokladny: { id: "claude-opus-5-5", name: "Opus 5.5" } }, pick = () => MODELS[store.get("trener-model", "szybki")] || MODELS.szybki;
-  const setup = (m, kind) => m.id === "claude-opus-5-5" ? { output_config: { effort: "low" } } : kind === "quick" ? { output_config: { effort: "low" }, thinking: { type: "between_tools" } } : { output_config: { effort: "medium" } };
-  let tap = null, warming = null, nextWarm = null; const facts = new Map(), take = () => { const f = tap; tap = null; return f; }, clean = t => t.replace(/[*#_`]/g, "").replace(/\s+/g, " ").trim();
+  const setup = (m, kind) => m.id === "claude-opus-5-5" ? { output_config: { effort: "low" } } : { output_config: { effort: "low" }, thinking: { type: "between_tools" } };
+  let tap = null, warming = null, nextWarm = null, stageFn = null; const stage = t => { try { stageFn?.(t); } catch {} }; const facts = new Map(), take = () => { const f = tap; tap = null; return f; }, clean = t => t.replace(/[*#_`]/g, "").replace(/\s+/g, " ").trim();
   const SYS = `Jesteś trenerem szachowym na poziomie mistrza międzynarodowego. Uczysz dwoje amatorów, Maćka i Paolę (ranking około 1500), którzy grają ze sobą na żywo.
 Zasady:
 1. Konkretne warianty i oceny bierzesz wyłącznie z danych Stockfisha w wiadomości. Nie wymyślasz własnych wariantów, ocen ani ruchów spoza danych.
@@ -82,7 +85,7 @@ Zasady:
   // Linie Stockfisha liczone z wyprzedzeniem, gdy uczeń jeszcze myśli nad ruchem: po błędzie zostaje tylko ocena jego ruchu i odpowiedź Opusa.
   const factsOf = fen => { if (!facts.has(fen)) { facts.set(fen, engineFacts(fen).catch(e => { facts.delete(fen); throw e; })); if (facts.size > 40) facts.delete(facts.keys().next().value); } return facts.get(fen); };
   function warm(fen) { if (!key() || engine.dead || !fen || facts.has(fen)) return; if (warming) { nextWarm = fen; return; } warming = factsOf(fen).catch(() => {}).finally(() => { warming = null; const n = nextWarm; nextWarm = null; if (n) warm(n); }); }
-  async function call(user, on, kind = "deep") { const k = key(); if (!k) throw new Error("bez klucza"); const m = pick(), h = kursHash(m.id + "|" + kind + "|" + user); if (memo[h]) { on?.(memo[h], true); return memo[h]; } const t0 = performance.now(); let first = 0;
+  async function call(user, on, kind = "deep") { const k = key(); if (!k) throw new Error("bez klucza"); stage("Trener pisze…"); const m = pick(), h = kursHash(m.id + "|" + kind + "|" + user); if (memo[h]) { on?.(memo[h], true); return memo[h]; } const t0 = performance.now(); let first = 0;
     const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "x-api-key": k, "anthropic-version": "2026-10-21", "content-type": "application/json", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model: m.id, max_tokens: 2000, stream: true, system: SYS, messages: [{ role: "user", content: user }], ...setup(m, kind) }) });
     if (r.status === 401) throw new Error("Klucz Anthropic nie działa."); if (r.status === 429 || r.status === 529) throw new Error("Trener jest zajęty. Spróbuj za chwilę."); if (!r.ok) throw new Error("Trener nie odpowiedział.");
     // Odpowiedź płynie strumieniem (SSE): tekst pojawia się i jest czytany zdanie po zdaniu, zanim trener skończy.
@@ -93,14 +96,14 @@ Zasady:
     text = clean(text); if (!text) throw new Error("Trener nie odpowiedział."); const czas = store.get("trener-czas", {}); czas[m.id] = Math.round(first || performance.now() - t0); store.set("trener-czas", czas); on?.(text, true); memo[h] = text; const ks = Object.keys(memo); if (ks.length > 120) delete memo[ks[0]]; store.set("trener-pamiec", memo); return text; }
   const side = fen => (fen.split(" ")[1] === "w" ? "białe" : "czarne");
   // Ruch ucznia był zły: co przeoczył, bez zdradzania właściwego ruchu
-  async function why(fen, played, right, ctx = "", on) { on = on || take(); const c = new Chess(fen), m = c.move(played); if (!m) throw new Error("ruch"); const [best, after] = await Promise.all([factsOf(fen), evalAfter(c.fen(), m.color)]);
+  async function why(fen, played, right, ctx = "", on) { on = on || take(); const c = new Chess(fen), m = c.move(played); if (!m) throw new Error("ruch"); stage("Stockfish liczy…"); const [best, after] = await Promise.all([factsOf(fen), evalAfter(c.fen(), m.color)]);
     return call(`Pozycja (FEN): ${fen}\nNa ruchu: ${side(fen)}.\n${ctx}\nUczeń zagrał: ${m.san}. Ocena Stockfisha po tym ruchu: ${after}.\nNajlepsze ruchy według Stockfisha:\n${best}\nRuch z kursu, który uczeń ma znaleźć: ${right} (NIE zdradzaj go).\nWyjaśnij krótko, co jest nie tak z ruchem ucznia albo co przeoczył, i daj jedną wskazówkę, na co zwrócić uwagę. Nie podawaj właściwego ruchu ani pola, na które ma pójść figura.`, on, "quick"); }
   // Zagrany ruch w partii: dobry czy zły i dlaczego
-  async function move(fenBefore, san, ctx = "", on) { on = on || take(); const c = new Chess(fenBefore), m = c.move(san); if (!m) throw new Error("ruch"); const [best, after] = await Promise.all([engineFacts(fenBefore, 15, 2000), evalAfter(c.fen(), m.color)]);
+  async function move(fenBefore, san, ctx = "", on) { on = on || take(); const c = new Chess(fenBefore), m = c.move(san); if (!m) throw new Error("ruch"); stage("Stockfish liczy…"); const [best, after] = await Promise.all([facts.has(fenBefore) ? factsOf(fenBefore) : engineFacts(fenBefore, 14, 1200), evalAfter(c.fen(), m.color)]);
     return call(`Pozycja przed ruchem (FEN): ${fenBefore}\nNa ruchu: ${side(fenBefore)}.\n${ctx}\nZagrany ruch: ${m.san}. Ocena Stockfisha po nim: ${after}.\nNajlepsze ruchy według Stockfisha przed tym ruchem:\n${best}\nOceń ten ruch i wyjaśnij, o co w nim chodzi. Jeśli był błędem, powiedz, co przeoczono i jaki był lepszy plan według danych silnika.`, on); }
   // Dowolne pytanie o pozycję
-  async function ask(fen, q, ctx = "", on) { on = on || take(); const best = await (facts.has(fen) ? factsOf(fen) : engineFacts(fen, 15, 2000)); return call(`Pozycja (FEN): ${fen}\nNa ruchu: ${side(fen)}.\n${ctx}\nNajlepsze ruchy według Stockfisha:\n${best}\nPytanie ucznia: ${q}`, on); }
-  return { on: () => !!key(), name: () => pick().name, models: MODELS, why, move, ask, warm, boot: () => { if (key()) engine.start(); }, listen: f => { tap = f; } }; })();
+  async function ask(fen, q, ctx = "", on) { on = on || take(); stage("Stockfish liczy…"); const best = await (facts.has(fen) ? factsOf(fen) : engineFacts(fen, 14, 1200)); return call(`Pozycja (FEN): ${fen}\nNa ruchu: ${side(fen)}.\n${ctx}\nNajlepsze ruchy według Stockfisha:\n${best}\nPytanie ucznia: ${q}`, on); }
+  return { on: () => !!key(), name: () => pick().name, models: MODELS, why, move, ask, warm, boot: () => { if (key()) engine.start(); }, listen: f => { tap = f; }, stage: f => { stageFn = f; } }; })();
 
 // USTAWIENIA: klucze i głos. Pola z hasłem, wartości nigdy nie wracają na ekran.
 const Glos = { voices: null, err: "",
@@ -130,7 +133,13 @@ const Coach = { cur: null,
       <textarea class="field" id="coach-q" rows="2" placeholder="Twoje pytanie"></textarea><div class="btns"><button class="btn gold wide" id="coach-ask">Zapytaj</button></div>`); this.run(o.run); },
   // Odpowiedź pojawia się w trakcie pisania i jest czytana zdanie po zdaniu głosem lektora (z kluczem ElevenLabs), bez głosu telefonu.
   run(fn) { const box = $("#coach-out"), me = this.ticket = {}; if (box) box.innerHTML = `<p class="soft"><i class="busy"></i> Stockfish liczy, trener myśli…</p>`; Lektor.unlock(); const tk = Lektor.talk({ speed: store.get("tempo-lekcji", 1) }), read = Lektor.feed(tk);
-    Trener.listen((t, fin) => { if (this.ticket !== me) return; const b = $("#coach-out"); if (b) b.innerHTML = `<p>${esc(t)}${fin ? "" : '<i class="caret"></i>'}</p>${fin ? `<p class="sm soft">${esc(Trener.name())}</p>` : ""}`; read(t, fin); });
+    // Tekst płynie równo, litera po literze (szybciej, gdy zaległość rośnie), w jednym węźle tekstu: bez przerysowywania i migotania.
+    let want = "", shown = 0, done = false, raf = 0, last = 0, node = null;
+    const tick = now => { raf = 0; if (this.ticket !== me) return; const b = $("#coach-out"); if (!b) return; if (!node) { b.innerHTML = `<p class="live"><span></span><i class="caret"></i></p>`; node = b.querySelector(".live span"); }
+      const dt = last ? Math.min(80, now - last) : 16; last = now; const back = want.length - shown, rate = Math.max(55, back * 3.2); shown = Math.min(want.length, shown + Math.max(1, Math.round(rate * dt / 1000)));
+      node.textContent = want.slice(0, shown); if (shown < want.length) raf = requestAnimationFrame(tick); else if (done) { b.querySelector(".caret")?.remove(); b.insertAdjacentHTML("beforeend", `<p class="sm soft">${esc(Trener.name())}</p>`); } else last = 0; };
+    Trener.listen((t, fin) => { if (this.ticket !== me) return; if (!t.startsWith(want.slice(0, Math.min(shown, t.length)))) shown = 0; want = t; done = fin; if (!raf) raf = requestAnimationFrame(tick); read(t, fin); });
+    Trener.stage(s => { if (this.ticket !== me || node) return; const b = $("#coach-out"); if (b) b.innerHTML = `<p class="soft"><i class="busy"></i> ${s}</p>`; });
     let p; try { p = fn(); } catch (e) { p = Promise.reject(e); } Trener.listen(null);
     p.catch(e => { tk.end(); if (this.ticket !== me) return; const b = $("#coach-out"); if (b) b.innerHTML = `<p class="bad">${esc(e.message === "bez klucza" ? "Brak klucza Anthropic." : e.message || "Trener nie odpowiedział.")}</p>`; }); } };
 document.addEventListener("click", e => { const t = e.target.closest("button"); if (!t || !Coach.cur) return;
