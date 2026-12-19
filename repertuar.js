@@ -13,8 +13,11 @@ const Rep = (() => {
   async function bindex() { if (blist) return blist; try { blist = await (await fetch("debiuty/bib/index.json", { cache: "no-cache" })).json(); } catch { blist = []; } return blist; }
   const isBib = async id => (await bindex()).some(r => r.id === id);
   const sideOf = (id, def) => store.get("bib-side", {})[id] || def;
+  // Pogłębione drzewa (debiuty/glebokie): osobno dla każdej strony, z odpowiedziami przeciwnika z bazy Lichess. Gdy ich brak, drzewo teorii z biblioteki.
+  let deep = null; const deepIdx = async () => { if (deep) return deep; try { deep = await (await fetch("debiuty/glebokie/index.json", { cache: "no-cache" })).json(); } catch { deep = {}; } return deep; };
   async function tree(id) { const bib = await isBib(id), url = bib ? `debiuty/bib/${id}.json` : `debiuty/${id}.json`;
     if (!raw[id]) raw[id] = await (await fetch(url, { cache: "no-cache" })).json(); const side = bib ? sideOf(id, raw[id].side) : raw[id].side, k = id + "|" + side;
+    if (!trees[k] && bib && (await deepIdx())[id + "-" + side]) { try { const d = await (await fetch(`debiuty/glebokie/${id}-${side}.json`, { cache: "no-cache" })).json(); trees[k] = prep({ ...raw[id], ...d, n: d.n, side, bib: true, gl: true }); } catch {} }
     if (!trees[k]) trees[k] = prep(bib ? resided(raw[id], side) : { ...raw[id], n: raw[id].n.map(n => ({ ...n })) }); return trees[k]; }
   // Drzewo biblioteki z punktu widzenia wybranej strony: ruchy teorii stają się „Twoimi” (o) albo przeciwnika (r),
   // błędy przeciwnika (b) masz ukarać, a własne błędy (x) to pułapki do omijania.
@@ -74,7 +77,7 @@ const Rep = (() => {
       <h2>Nie daj się złapać</h2><ul class="rtraps">${avoid.map(n => { const ok = t.kids[n.p].map(k => t.n[k]).find(k => k.t === "o"); return `<li><a href="${ok ? `#repx-${id}-ucz-${ok.i}` : `#rep-${id}`}"><b>${esc(n.tytul || label(t, n))}</b><span class="sm soft">Nie graj ${esc(label(t, n))}. ${ok ? `Bezpiecznie: ${esc(label(t, ok))}.` : ""}</span></a></li>`; }).join("") || `<li class="soft sm">Tą stroną nie grozi żadna pułapka z kursu.</li>`}</ul>` : "";
     b.innerHTML = `<p class="rintro">${esc(t.intro || "")}</p>${sideSeg}
       <div class="rstat"><span><b>${s.known}</b> z ${s.all} ruchów</span>${trapsCourse ? "" : `<span><b>${t.lines.length}</b> linii</span>`}<span><b>${s.bledy}</b> ${trapsCourse ? "do zastawienia" : "błędów przeciwnika"}</span>${s.pulapki ? `<span><b>${s.pulapki}</b> do omijania</span>` : ""}</div>
-      ${t.dane === "teoria" ? `<p class="sm soft">Teraz drzewo jest z teorii i Stockfisha. Częstości z partii klubowych dojdą po dodaniu tokenu Lichess.</p>` : ""}
+      ${t.gl && t.dane === "lichess" ? `<p class="sm soft">Odpowiedzi przeciwnika z partii graczy 1400–2000 na Lichess, z procentem, jak często się je gra. Częste złe ruchy to typowe błędy z karą.</p>` : t.bib && !t.gl && t.typ !== "pulapki" ? `<p class="sm soft">Drzewo z teorii i Stockfisha. Pogłębiona wersja z odpowiedziami z partii klubowych jeszcze się buduje.</p>` : !t.bib && t.dane === "teoria" ? `<p class="sm soft">Teraz drzewo jest z teorii i Stockfisha. Częstości z partii klubowych dojdą po dodaniu tokenu Lichess.</p>` : ""}
       <div class="btns col">${acts}</div>${trapList}
       ${trapsCourse ? "" : `<h2>Mapa wariantów</h2><p class="sm soft">${esc(root.txt)}</p><ul class="rmap">${t.bib ? rows(t, root.i, id, true) : branch(t, root.i, 0, id)}</ul>`}
       ${!trapsCourse && avoid.length ? `<h2>Uważaj</h2><ul class="rwarn">${avoid.slice(0, 15).map(n => `<li><b>${esc(label(t, n))}?</b> <span class="sm">${esc(cut(n.c || n.a))} ${esc(n.kara || "")}</span></li>`).join("")}</ul>` : ""}`;
@@ -85,7 +88,7 @@ const Rep = (() => {
   function sub(t, k) { const o = []; const all = x => { if (t.n[x].t === "o") o.push(t.n[x]); for (const y of t.main(x)) all(y); }; all(k); return { a: o.length, k: o.filter(n => learned(t, n)).length, d: o.filter(n => due(t, n)).length }; }
   // Mapa biblioteki: w każdym rozgałęzieniu (obu stron) wiersz z ruchem, nazwą wariantu i postępem; głębsze poziomy dopiero po rozwinięciu.
   function rows(t, i, id, top) { return t.main(i).map(k => { let j = k, nm = t.n[k].n; while (t.main(j).length === 1) { j = t.main(j)[0]; nm = t.n[j].n || nm; } const n = t.n[k], p = sub(t, k), deeper = t.main(j).length > 1;
-      const tag = n.t === "o" ? `<span class="rq soft">Ty</span>` : n.d >= 150 ? `<span class="rq bad">?!</span>` : `<span class="rq soft"></span>`;
+      const tag = n.t === "o" ? `<span class="rq soft">Ty</span>` : n.d >= 150 ? `<span class="rq bad">?!</span>` : n.q != null ? `<span class="rq">${Math.round(n.q)}%</span>` : `<span class="rq soft"></span>`;
       const inner = `<span class="rmv">${esc(label(t, n))}</span><span class="rnm">${esc(shortName(OPIS.nazwa(nm)) || "")}</span>${tag}<span class="rpg" title="${p.k} z ${p.a} ruchów"><i style="width:${(100 * p.k) / Math.max(1, p.a)}%"></i></span>${p.d ? `<span class="rdue">${p.d}</span>` : "<span></span>"}`;
       return deeper ? `<li><details data-j="${j}"><summary><span class="rrow">${inner}</span></summary><a class="rgo" href="#repx-${id}-ucz-${k}">Ucz się tego wariantu</a><ul></ul></details></li>` : `<li><a class="rrow" href="#repx-${id}-ucz-${k}">${inner}</a></li>`; }).join(""); }
   // Mapa repertuaru: od każdego wyboru przeciwnika pokazuje jego odpowiedzi z częstością, nazwą i postępem.
@@ -137,7 +140,7 @@ const Rep = (() => {
     if (R.it.spar && i == null) { const at = R.j ? R.path[R.j - 1] : 0, ks = t.kids[at].filter(k => !["x", "kx"].includes(t.n[k].t)); if (ks.length) { if (["o", "ko"].includes(t.n[ks[0]].t)) i = ks[0]; else { const w = ks.map(k => weight(t.n[k])), s = w.reduce((a, b) => a + b, 0); let r = Math.random() * s; i = ks.find((k, n) => (r -= w[n]) <= 0) ?? ks[0]; } R.path.push(i); } }
     if (i == null) return finish(); const n = t.n[i];
     if (!["o", "ko"].includes(n.t)) { R.wait = true; R.cur = null; R.arrow = []; await nap(R.mode === "ucz" ? 520 : 330); if (R !== me) return; play(n); R.prev = "";
-      if (n.t === "b") say(t.bib ? "Błąd przeciwnika" : "Typowy błąd", `${label(t, n)}${n.q != null ? `: tak gra ${Math.round(n.q)}% graczy klubowych` : ""}. ${cut(n.a).replace(/^[^.]*błąd[^.]*\.\s*/, "")} Ukarz go.`, "bad");
+      if (n.t === "b") say(n.q == null && t.bib ? "Błąd przeciwnika" : "Typowy błąd", `${label(t, n)}${n.q != null ? `: tak gra ${Math.round(n.q)}% graczy klubowych` : ""}. ${cut(n.a).replace(/^[^.]*błąd[^.]*\.\s*/, "")} Ukarz go.`, "bad");
       else if (n.t === "kr") say("Przeciwnik", `${label(t, n)}`);
       else { const txt = R.mode === "ucz" ? `${label(t, n)}${n.n ? " · " + shortName(OPIS.nazwa(n.n)) : ""}. ${n.c || n.a || ""}` : `${label(t, n)}${n.q != null ? ` · ${Math.round(n.q)}% partii` : ""}`; say("Przeciwnik", txt); R.prev = R.mode === "ucz" ? txt : ""; }
       R.j++; await nap(R.mode === "ucz" ? 200 : 60); if (R !== me) return; return step(); }

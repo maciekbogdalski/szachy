@@ -1,0 +1,47 @@
+# Pogłębione kursy biblioteki: każdy debiut białymi i czarnymi, odpowiedzi przeciwnika z bazy Lichess (token w sekrecie
+# LICHESS_TOKEN), oceny i typowe błędy ze Stockfisha. Przebieg trwa do 5,5 h i zapisuje postęp; następny buduje resztę.
+name: Glebokie
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 1 * * *"
+permissions:
+  contents: write
+  pages: write
+concurrency: glebokie
+jobs:
+  buduj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: sudo apt-get update -q && sudo apt-get install -y -q stockfish
+      - run: npm install --no-save chess.js@0.10.3
+      - uses: actions/cache@v4
+        with:
+          path: narzedzia/.cache-explorer.json
+          key: explorer-gl-${{ github.run_id }}
+          restore-keys: |
+            explorer-gl-
+            explorer-
+      - run: node narzedzia/glebokie.mjs
+        env:
+          LICHESS_TOKEN: ${{ secrets.LICHESS_TOKEN }}
+          STOCKFISH: /usr/games/stockfish
+          WORKERS: 3
+          LIMIT_MIN: 320
+          PRIORYTET: rosyjska,wloska,dwa-skoczki,ewans,szkocka,syc-najdorf,syc-smok,syc-alapin,syc-gambity,syc-anty,syc-klasyczna,syc-swiesznikow,syc-e6,angielska-e5,angielska-sym,angielska-inne,hiszp-zamknieta,hiszp-berlin,hiszp-otwarta,hiszp-inne,wiedenska,krolewski-przyjety,krolewski-odrzucony,czterech-skoczkow,filidor,ponziani,gonca,srodkowa-dunska,lotewski-sloniowy,e5-inne,fr-winawer,fr-klasyczna,fr-zaawansowana,fr-tarrasch,ck-zaawansowana,ck-inne,ck-panow,skandynawska,pirc-nowoczesna,aljechin
+      - name: Zapisz kursy
+        if: always()
+        run: |
+          git config user.name "biblioteka"
+          git config user.email "biblioteka@users.noreply.github.com"
+          git add debiuty/glebokie
+          if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
+          git commit -m "Pogłębione kursy debiutów"
+          git pull --rebase
+          git push
+          curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/pages/builds || true
