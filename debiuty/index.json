@@ -6,9 +6,9 @@
   "side": "w",
   "dla": "Paola",
   "kolor": "#3f7d58",
-  "ruchy": 65,
-  "linie": 13,
-  "bledy": 48,
+  "ruchy": 68,
+  "linie": 14,
+  "bledy": 46,
   "dane": "lichess"
  },
  {
@@ -18,9 +18,9 @@
   "side": "b",
   "dla": "Maciek",
   "kolor": "#8a5a2b",
-  "ruchy": 117,
-  "linie": 26,
-  "bledy": 88,
+  "ruchy": 114,
+  "linie": 25,
+  "bledy": 85,
   "dane": "lichess"
  },
  {
@@ -32,7 +32,7 @@
   "kolor": "#2f5f8a",
   "ruchy": 71,
   "linie": 15,
-  "bledy": 40,
+  "bledy": 42,
   "dane": "lichess"
  },
  {
@@ -44,7 +44,7 @@
   "kolor": "#6a3f8a",
   "ruchy": 68,
   "linie": 13,
-  "bledy": 17,
+  "bledy": 16,
   "dane": "lichess"
  },
  {
@@ -56,7 +56,7 @@
   "kolor": "#2f7a7a",
   "ruchy": 62,
   "linie": 16,
-  "bledy": 29,
+  "bledy": 28,
   "dane": "lichess"
  },
  {
